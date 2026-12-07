@@ -1,0 +1,19 @@
+{
+  "Hero": {
+    "title": "Make your Revenue",
+    "subtitle": "Streaming, immersive and production tools built for brands that want to be seen.",
+    "btnLabel": "Start a project"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "Page Not found",
+    "body": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+    "home": "Return Home",
+    "back": "Go Back"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  }
+}

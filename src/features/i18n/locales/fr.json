@@ -1,0 +1,19 @@
+{
+  "Hero": {
+    "title": "Faites croître vos revenus",
+    "subtitle": "Outils de streaming, d'immersion et de production conçus pour les marques qui veulent se démarquer.",
+    "btnLabel": "Démarrer un projet"
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "body": "La page que vous recherchez a peut-être été supprimée, renommée ou est temporairement indisponible.",
+    "home": "Retour à l'accueil",
+    "back": "Retour"
+  },
+  "Error": {
+    "title": "Une erreur est survenue",
+    "description": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "retry": "Réessayer"
+  }
+}
