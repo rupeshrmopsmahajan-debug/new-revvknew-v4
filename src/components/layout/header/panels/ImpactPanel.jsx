@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { IconArrowUpRight, IconExternalLink } from '@tabler/icons-react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const explore = [
@@ -54,7 +55,8 @@ function ExploreLink({ label, desc, href, external }) {
 function UpdateCard({ title, desc, href, image }) {
   return (
     <Link href={href} className="panel-media group min-h-40">
-      <img src={image} alt="" className="panel-media-img" />
+      {/* <img src={image} alt="" className="panel-media-img" /> */}
+      <Image src={image} alt="" width={1200} height={800} className="panel-media-img" />
       <span aria-hidden="true" className="panel-media-overlay" />
 
       <p className="panel-media-title">{title}</p>
@@ -67,9 +69,16 @@ export default function ImpactPanel() {
   return (
     <div className="grid gap-8 @3xl:grid-cols-2 @5xl:grid-cols-[280px_1fr_380px] @5xl:gap-12">
       {/* Featured resource */}
-      <div  className="panel-card group p-6">
-        <div className="panel-thumb flex h-44 items-center justify-center rounded-lg">
-          <img src="/header/impact-banner-1.webp" alt="" className="panel-card-img" />
+      <div className="panel-card group p-6">
+        <div className="panel-thumb flex h-32 items-center justify-center rounded-lg">
+          {/* <img src="/header/impact-banner-1.webp" alt="" className="panel-card-img" /> */}
+          <Image
+            src="/header/impact-banner-1.webp"
+            alt=""
+            width={800}
+            height={450}
+            className="panel-card-img"
+          />
         </div>
 
         <p className="panel-card-title mt-5">Resource Center</p>

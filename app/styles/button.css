@@ -1,33 +1,22 @@
-/* =========================================================
-   Button — Tailwind (@apply) + your global theme tokens
-   Imported from index.css:  @import './button.css';
-   Prefix "ui-btn" avoids clashing with the old .btn classes.
-
-   NOTE: your theme sets --spacing: 0.27rem, so Tailwind's h-9 / px-4 / gap-2
-   are NOT the usual sizes. Fixed rem values are used here on purpose.
-   ========================================================= */
-
 @layer components {
-  /* ---------- Base ---------- */
   .ui-btn {
-    @apply relative inline-flex h-[2.25rem] shrink-0 transform-gpu cursor-pointer touch-manipulation items-center justify-center gap-[0.5rem] rounded-[0.875rem] border border-transparent px-[1rem] text-sm leading-none font-medium whitespace-nowrap shadow-none transition-[background-color,border-color,color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] select-none focus-visible:ring-2 focus-visible:ring-foreground/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 motion-reduce:transition-colors motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-[1rem] [&_svg]:shrink-0;
+    @apply relative inline-flex h-[2.25rem] shrink-0 transform-gpu cursor-pointer touch-manipulation items-center justify-center gap-[0.5rem] rounded-lg border border-transparent px-[1rem] text-sm leading-none font-medium whitespace-nowrap shadow-none transition-[background-color,border-color,color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 motion-reduce:transition-colors motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:size-[1rem] [&_svg]:shrink-0;
   }
 
-  /* ---------- Sizes ---------- */
   .ui-btn-xs {
-    @apply h-[1.75rem] gap-[0.375rem] rounded-[0.625rem] px-[0.625rem] text-xs;
+    @apply h-[1.75rem] gap-[0.375rem] rounded-md px-[0.625rem] text-xs;
   }
   .ui-btn-sm {
-    @apply h-[2rem] gap-[0.375rem] px-[0.875rem] text-xs;
+    @apply h-[2rem] gap-[0.375rem] rounded-md px-[0.875rem] text-xs;
   }
   .ui-btn-md {
-    @apply h-[2.25rem] px-[1rem];
+    @apply h-[2.25rem] rounded-lg px-[1rem];
   }
   .ui-btn-lg {
-    @apply h-[2.5rem] px-[1.25rem] text-[15px];
+    @apply h-[2.5rem] rounded-lg px-[1.25rem] text-[15px];
   }
   .ui-btn-xl {
-    @apply h-[3rem] rounded-[1rem] px-[1.75rem] text-base;
+    @apply h-[3rem] rounded-xl px-[1.75rem] text-base;
   }
 
   .ui-btn-icon-sm {
@@ -40,7 +29,6 @@
     @apply size-[2.75rem] gap-0 p-0 [&_svg]:size-[1.25rem];
   }
 
-  /* ---------- Modifiers ---------- */
   .ui-btn-full {
     @apply flex w-full;
   }
@@ -48,12 +36,15 @@
     @apply rounded-full;
   }
 
-  /* ---------- Variants ---------- */
   .ui-btn-default {
     @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80;
   }
 
   .ui-btn-secondary {
+    @apply border-secondary bg-secondary text-secondary-foreground hover:bg-secondary/90 active:bg-secondary/80;
+  }
+
+  .ui-btn-muted {
     @apply border-border bg-muted text-foreground hover:border-foreground/15 hover:bg-[color-mix(in_srgb,var(--foreground)_6%,var(--muted))] active:bg-[color-mix(in_srgb,var(--foreground)_10%,var(--muted))];
   }
 
@@ -69,9 +60,8 @@
     @apply border-transparent bg-accent text-accent-foreground hover:bg-[color-mix(in_srgb,var(--primary)_18%,var(--accent))] active:bg-[color-mix(in_srgb,var(--primary)_26%,var(--accent))];
   }
 
-  /* elevated surface in light mode, solid brand in dark mode */
   .ui-btn-white {
-    @apply border-foreground/10 bg-card text-foreground shadow-xs hover:border-foreground/15 hover:bg-[color-mix(in_srgb,var(--foreground)_4%,var(--card))] active:bg-[color-mix(in_srgb,var(--foreground)_8%,var(--card))] dark:border-primary dark:bg-primary dark:text-primary-foreground dark:shadow-none dark:hover:bg-primary/90 dark:active:bg-primary/80;
+    @apply border-border bg-card text-card-foreground shadow-xs hover:border-foreground/15 hover:bg-[color-mix(in_srgb,var(--foreground)_4%,var(--card))] active:bg-[color-mix(in_srgb,var(--foreground)_8%,var(--card))] dark:border-primary dark:bg-primary dark:text-primary-foreground dark:shadow-none dark:hover:bg-primary/90 dark:active:bg-primary/80;
   }
 
   .ui-btn-destructive {
@@ -90,7 +80,6 @@
     @apply h-auto border-transparent bg-transparent p-0 text-foreground underline-offset-4 hover:text-muted-foreground hover:underline hover:decoration-foreground/35 active:scale-100;
   }
 
-  /* ---------- Loading ---------- */
   .ui-btn-loading {
     @apply pointer-events-none;
   }
@@ -106,13 +95,11 @@
     @apply absolute inset-0 m-auto size-[0.875rem] animate-spin rounded-full border-2 border-current border-r-transparent opacity-85 motion-reduce:[animation-duration:1.4s];
   }
 
-  /* ---------- Icon wrapper ---------- */
   .ui-btn-icon-wrap {
     @apply inline-flex shrink-0 origin-center transition-transform duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)];
   }
 }
 
-/* ---------- Icon motion keyframes (Tailwind has no utility for these) ---------- */
 @keyframes ui-btn-trash {
   0%,
   100% {
@@ -156,7 +143,6 @@
   }
 }
 
-/* Hover motion: only on real pointers, never with reduced motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ui-btn[data-motion='arrow']:hover .ui-btn-icon-wrap {
     transform: translateX(3px);

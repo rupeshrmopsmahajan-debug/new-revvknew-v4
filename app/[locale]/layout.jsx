@@ -1,18 +1,17 @@
 import '../styles/index.css';
 import localFont from 'next/font/local';
 
-import {hasLocale, NextIntlClientProvider } from 'next-intl';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import Link from 'next/link';
 import { routing } from '../../src/features/i18n/routing';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
-
 import { Providers } from '../../src/features/theme/providers';
 import { LenisScroll } from '../../src/components/ui/LenisScroll';
 import { Header } from '../../src/components/layout/header/Header';
 import { Footer } from '../../src/components/layout/footer/Footer';
- // import { Header } from '../../src/components/layout/header/Header';
+// import { Header } from '../../src/components/layout/header/Header';
 // import { Footer } from '../../src/components/layout/footer/Footer';
 
 const supreme = localFont({
@@ -41,14 +40,18 @@ export const metadata = {
 
 export default async function RootLayout({ children, params }) {
   const { locale } = await params;
-if (!hasLocale(routing.locales, locale)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${supreme.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${supreme.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col font-sans">
         <NextIntlClientProvider>
           <Providers>
@@ -66,8 +69,6 @@ if (!hasLocale(routing.locales, locale)) {
             <Footer />
           </Providers>
         </NextIntlClientProvider>
-
-        
       </body>
     </html>
   );

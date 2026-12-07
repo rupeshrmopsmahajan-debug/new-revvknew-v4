@@ -5,8 +5,6 @@ export default function NotFound() {
   const t = useTranslations('NotFound');
 
   return (
- 
-
     <div className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col items-center justify-center px-4 py-16 text-center text-sm sm:px-6 lg:px-8">
       <h1 className="text-8xl font-bold text-primary md:text-9xl">{t('code')}</h1>
       <div className="my-5 h-1 w-16 rounded bg-primary md:my-7" />

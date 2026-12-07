@@ -1,4 +1,5 @@
-import { Button } from '@/components/ui/Button';
+import { Button } from '../../../ui/Button';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const columns = [
@@ -79,8 +80,16 @@ export default function ExpertisePanel() {
       </div>
 
       {/* Feature card */}
-      <div   className="panel-media group">
-        <img src="/header/expertise-banner-1.webp" alt="" className="panel-media-img" />
+      <div className="panel-media group">
+        {/* <img src="/header/expertise-banner-1.webp" alt="" className="panel-media-img" /> */}
+        <Image
+          src="/header/expertise-banner-1.webp"
+          alt=""
+          width={1200}
+          height={600}
+          priority
+          className="panel-media-img"
+        />
         <span aria-hidden="true" className="panel-media-overlay" />
 
         <p className="panel-media-title">

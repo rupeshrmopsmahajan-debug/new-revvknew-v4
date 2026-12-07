@@ -16,7 +16,7 @@ export function LenisScroll() {
       autoRaf: true,
       lerp: 0.1,
       smoothWheel: true,
-      anchors: true,  
+      anchors: true,
     });
     lenisRef.current = lenis;
 

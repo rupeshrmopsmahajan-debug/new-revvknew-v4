@@ -141,10 +141,7 @@ export default function VerticalsPanel() {
         </div>
 
         {/* Guide strip */}
-        <div
-           
-          className="panel-strip group mt-8 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-4"
-        >
+        <div className="panel-strip group mt-8 @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-4">
           <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="panel-eyebrow mb-0">Guide</span>
             <span className="text-sm font-medium text-foreground">What is Revenue Automation?</span>

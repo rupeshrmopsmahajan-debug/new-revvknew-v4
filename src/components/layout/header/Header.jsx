@@ -1029,17 +1029,12 @@ function DirectionalMenu({
 
   return (
     <div className="@container w-full">
-      {/* Keeps the page layout in place: the real header is fixed */}
-      {/* <div aria-hidden="true" className="h-16 @3xl:h-19" /> */}
-      {/* spacer */}
       <div aria-hidden="true" className="h-(--header-h) @3xl:h-(--header-h-lg)" />
 
       <header
         ref={headerRef}
         className={`@container fixed inset-x-0 top-0 z-50 w-full border-b bg-background/90 text-foreground backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform data-[hidden=true]:not-focus-within:-translate-y-full motion-reduce:transition-none ${className}`}
       >
-        {/* <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-19 @3xl:px-6"> */}
-        {/* header inner bar */}
         <div className="relative mx-auto flex h-(--header-h) w-full max-w-7xl items-center justify-between gap-4 px-4 @3xl:h-(--header-h-lg) @3xl:px-6">
           <Link href="/" aria-label="Home" className="relative z-60 flex shrink-0 items-center">
             <CompanyLogo className="h-8 w-auto @3xl:h-10" aria-hidden="true" />

@@ -1,6 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './src/features/i18n/routing';
- 
 
 export default createMiddleware(routing);
 

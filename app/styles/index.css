@@ -34,7 +34,7 @@
   --sidebar-border: #ebebeb;
   --sidebar-ring: #000000;
   --font-sans: 'Supreme', ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.8rem;
+  --radius: 0.5rem;
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;
@@ -87,7 +87,7 @@
   --sidebar-border: #33353a;
   --sidebar-ring: #ff5ce1;
   --font-sans: 'Supreme', ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.8rem;
+  --radius: 0.5rem;
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;
