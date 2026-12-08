@@ -4,10 +4,10 @@ import { IconDeviceDesktop, IconMoon, IconSun } from '@tabler/icons-react';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
 
-const options = [
-  { value: 'light', icon: IconSun },
-  { value: 'dark', icon: IconMoon },
-  { value: 'system', icon: IconDeviceDesktop },
+const modes = [
+  { value: 'light', label: 'Light', icon: IconSun },
+  { value: 'dark', label: 'Dark', icon: IconMoon },
+  { value: 'system', label: 'System', icon: IconDeviceDesktop },
 ];
 
 const subscribe = () => () => {};
@@ -22,34 +22,38 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
 
-  return (
-    <div
-      role="group"
-      aria-label="Theme"
+  const activeValue = mounted ? (theme ?? 'system') : 'system';
 
-      className="inline-flex items-center gap-1 bg-muted shadow-xs"
+  const currentIndex = Math.max(
+    0,
+    modes.findIndex((m) => m.value === activeValue),
+  );
+  const current = modes[currentIndex];
+  const next = modes[(currentIndex + 1) % modes.length];
+
+  const label = mounted ? `Theme: ${current.label}. Switch to ${next.label}` : 'Change theme';
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next.value)}
+      aria-label={label}
+      title={mounted ? `Theme: ${current.label}` : 'Change theme'}
+      className="relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card transition-colors duration-200 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
     >
-      {options.map(({ value, icon: Icon }) => {
-        const active = mounted && theme === value;
+      {modes.map(({ value, icon: Icon }) => {
+        const active = mounted && activeValue === value;
 
         return (
-          <button
+          <Icon
             key={value}
-            type="button"
-            aria-label={`${value}`}
-            title={`${value}`}
-            aria-pressed={active}
-            onClick={() => setTheme(value)}
-            className={`inline-flex size-5 cursor-pointer items-center justify-center transition-all duration-200 ease-out outline-none ${
-              active
-                ? 'bg-primary text-primary-foreground shadow-md'
-                : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+            aria-hidden="true"
+            className={`absolute size-4 transition-all duration-300 ease-out ${
+              active ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-90 opacity-0'
             }`}
-          >
-            <Icon className="size-4" aria-hidden="true" />
-          </button>
+          />
         );
       })}
-    </div>
+    </button>
   );
 }

@@ -1,178 +1,171 @@
-import Link from 'next/link';
+import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import { Reveal } from '../ui/Reveal';
+import { Button } from '../ui/Button';
+import { IconExternalLink } from '@tabler/icons-react';
 
-const images = {
+const IMAGES = {
   main: {
     src: '/home/anthony-rosset-5r5554u-mho-unsplash.webp',
-    alt: 'Our team reviewing campaign results together',
+    altKey: 'mainAlt',
   },
   one: {
     src: '/home/videodeck-co-ewbixs2xh5s-unsplash.webp',
-    alt: 'A campaign dashboard showing replies and booked meetings',
+    altKey: 'oneAlt',
   },
   two: {
     src: '/home/videodeck-co-4s-0zzkmmga-unsplash.webp',
-    alt: 'An email sequence being written and reviewed',
+    altKey: 'twoAlt',
+  },
+  banner: {
+    src: '/home/15-demand-generation-statistics.webp',
+    altKey: 'bannerAlt',
+    width: 1200,
+    height: 630,
   },
 };
 
-const steps = [
-  {
-    name: 'Audience',
-    when: 'Week 1',
-    text: 'We define your ideal customer profile, build the account and contact list, and verify every email. We also set up sending domains, inboxes, SPF, DKIM and DMARC so your mail lands in the inbox, not spam.',
-    output: 'Verified prospect list + warmed inboxes',
-  },
-  {
-    name: 'Messaging',
-    when: 'Week 2',
-    text: 'We write cold email and LinkedIn sequences plus a focused landing page around one clear offer. Two angles run side by side so data, not opinion, decides which one scales.',
-    output: 'Multi-step sequences + landing page',
-  },
-  {
-    name: 'Launch',
-    when: 'Week 3',
-    text: 'Campaigns go out in small batches. We watch deliverability, bounce rate and replies daily, route positive replies to your sales team fast, and fix issues before they cost you reputation.',
-    output: 'Live campaigns + reply handling',
-  },
-  {
-    name: 'Reporting',
-    when: 'Every week',
-    text: 'One short note: emails sent, reply rate, meetings booked, what we changed and what we test next. You can tie every number back to pipeline.',
-    output: 'Weekly report + next-step plan',
-  },
-];
+const STEP_KEYS = ['audience', 'messaging', 'launch', 'reporting'];
 
-// Replace with your real numbers.
-const stats = [
-  { value: '4–8%', label: 'Typical positive reply rate' },
-  { value: '20+', label: 'Qualified meetings per month' },
-  { value: '21 days', label: 'From kickoff to first meeting' },
-];
-
-// Replace with a real client quote before launch.
-const quote = {
-  text: 'We stopped guessing where our next deals would come from. Within the first month we had qualified meetings on the calendar, and our sales team finally had a predictable pipeline.',
-  name: 'Client name',
-  role: 'Head of Sales, Company',
-};
-
-const BTN_PRIMARY =
-  'inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-medium whitespace-nowrap text-primary-foreground shadow-sm transition-colors duration-200 outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
+const STAT_KEYS = ['replyRate', 'meetings', 'firstMeeting'];
 
 function Photo({ src, alt, className = '' }) {
   return (
-    <div className={`group isolate overflow-hidden rounded-xl ${className}`}>
-      <Reveal effect="aperture" className="size-full">
-        <img
+    <div className={`group relative isolate overflow-hidden rounded-xl ${className}`}>
+      <Reveal effect="aperture" className="absolute inset-0">
+        <Image
           src={src}
           alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+          fill
+          sizes="(min-width: 1280px) 300px, (min-width: 768px) 22vw, 45vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </Reveal>
     </div>
   );
 }
 
-export function Section_3() {
+export async function Section_3() {
+  const t = await getTranslations('Section_3');
+
   return (
-    <section id="process" className="content-container section-padding">
+    <section
+      id="process"
+      aria-labelledby="process-title"
+      className="content-container section-padding"
+    >
       <div className="grid gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
         {/* Sticky main image */}
-        <div className="aspect-4/3 overflow-hidden rounded-xl border border-border md:sticky md:top-[calc(var(--header-h-lg,4.75rem)+1.5rem)] md:aspect-auto md:h-[calc(100svh-var(--header-h-lg,4.75rem)-3rem)] md:self-start">
-          <img
-            src={images.main.src}
-            alt={images.main.alt}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover"
-          />
+        <div className="relative isolate aspect-4/3 overflow-hidden rounded-xl md:sticky md:top-[calc(var(--header-h-lg,4.75rem)+1.5rem)] md:aspect-auto md:h-[calc(100svh-var(--header-h-lg,4.75rem)-3rem)] md:self-start">
+          <Reveal effect="aperture" className="absolute inset-0">
+            <Image
+              src={IMAGES.main.src}
+              alt={t(`images.${IMAGES.main.altKey}`)}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
         </div>
 
         <div className="grid content-start gap-12 md:gap-14">
-          {/* Heading block */}
-          <div>
-            <Reveal as="p" className="section-eyebrow">
-              Our process
-            </Reveal>
-            <Reveal as="h2" className="section-title text-[clamp(1.875rem,3.4vw,3rem)]">
-              Every campaign starts with the list
-            </Reveal>
-            <p className="section-lead text-pretty">
-              Most outbound fails because of the data and the setup, not the copy. We build the
-              right audience first, write second and send last. Every week you see replies and
-              booked meetings, not only opens and clicks.
-            </p>
-          </div>
+          <header>
+            <p className="section-eyebrow">{t('eyebrow')}</p>
+            <h2 id="process-title" className="section-title text-[clamp(1.875rem,3.4vw,3rem)]">
+              {t('title')}
+            </h2>
+            <p className="section-lead text-pretty">{t('lead')}</p>
+          </header>
 
-          {/* Stats */}
           <dl className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border shadow-sm">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="grid content-start gap-2 p-4 sm:p-6">
-                <dt className="text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none font-medium tracking-tight text-foreground tabular-nums">
-                  {value}
+            {STAT_KEYS.map((key) => (
+              <div key={key} className="flex flex-col-reverse justify-end gap-2 p-4 sm:p-6">
+                <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">
+                  {t(`stats.${key}.label`)}
                 </dt>
-                <dd className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dd>
+                <dd className="text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none font-medium tracking-tight text-foreground tabular-nums">
+                  {t(`stats.${key}.value`)}
+                </dd>
               </div>
             ))}
           </dl>
 
-          {/* Two photos (moved up to where the banner was) */}
           <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
-            <Photo {...images.one} className="aspect-4/5" />
-            <Photo {...images.two} className="aspect-square" />
+            <Photo
+              src={IMAGES.one.src}
+              alt={t(`images.${IMAGES.one.altKey}`)}
+              className="aspect-4/5"
+            />
+            <Photo
+              src={IMAGES.two.src}
+              alt={t(`images.${IMAGES.two.altKey}`)}
+              className="aspect-square"
+            />
           </div>
 
-          {/* Steps */}
           <ol className="divide-y divide-border border-y border-border">
-            {steps.map(({ name, when, text, output }, index) => (
-              <Reveal
-                as="li"
-                key={name}
-                className="grid gap-x-5 gap-y-3 py-6 lg:grid-cols-[1fr_2fr]"
-              >
+            {STEP_KEYS.map((key, index) => (
+              <li key={key} className="grid gap-x-5 gap-y-3 py-6 lg:grid-cols-[1fr_2fr]">
                 <div className="grid content-start gap-1">
-                  <span className="text-xs font-semibold tracking-[0.14em] text-primary tabular-nums">
+                  <span
+                    aria-hidden="true"
+                    className="text-xs font-semibold tracking-[0.14em] text-primary tabular-nums"
+                  >
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="card-title">{name}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{when}</p>
-                </div>
-                <div className="grid content-start gap-3">
-                  <p className="leading-relaxed text-pretty text-foreground/90">{text}</p>
+                  <h3 className="card-title">{t(`steps.${key}.name`)}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    <span className="font-medium text-foreground">You get: </span>
-                    {output}
+                    {t(`steps.${key}.when`)}
                   </p>
                 </div>
-              </Reveal>
+                <div className="grid content-start gap-3">
+                  <p className="leading-relaxed text-pretty text-foreground/90">
+                    {t(`steps.${key}.text`)}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    <span className="font-medium text-foreground">{t('outputPrefix')}</span>
+                    {t(`steps.${key}.output`)}
+                  </p>
+                </div>
+              </li>
             ))}
           </ol>
 
-          {/* Banner (moved down to where the two photos were) */}
-          <Reveal className="overflow-hidden rounded-xl">
-            <img
-              src="/home/15-demand-generation-statistics.webp"
-              alt=""
-              loading="lazy"
-              decoding="async"
+          <Reveal effect="aperture" className="overflow-hidden rounded-xl">
+            <Image
+              src={IMAGES.banner.src}
+              alt={t(`images.${IMAGES.banner.altKey}`)}
+              width={IMAGES.banner.width}
+              height={IMAGES.banner.height}
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
               className="h-auto w-full"
             />
           </Reveal>
 
-          {/* Quote */}
-          <figure className="grid gap-4 pl-5 sm:pl-6">
+          <figure className="grid gap-4 border-l-2 border-primary pl-5 sm:pl-6">
             <blockquote className="text-[clamp(1.25rem,2.2vw,1.875rem)] leading-snug font-medium tracking-tight text-balance text-foreground">
-              &ldquo;{quote.text}&rdquo;
+              “{t('quote.text')}”
             </blockquote>
             <figcaption className="text-sm leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">{quote.name}</span>, {quote.role}
+              <span className="font-medium text-foreground">{t('quote.name')}</span>,{' '}
+              {t('quote.role')}
             </figcaption>
-            <Link href="#contact" className={`${BTN_PRIMARY} mt-2 justify-self-start`}>
-              Book a strategy call
-            </Link>
+
+            <Button
+              size="xl"
+              pill
+              variant="outline"
+              as="a"
+              href="https://example.com"
+              target="_blank"
+              rel="noreferrer"
+
+              rightIcon={<IconExternalLink stroke={2} />}
+              iconMotion="external"
+              className="mt-2 justify-self-start"
+            >
+              {t('cta')}
+            </Button>
           </figure>
         </div>
       </div>

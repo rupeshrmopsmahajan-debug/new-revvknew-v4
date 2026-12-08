@@ -1,8 +1,751 @@
 {
+  "Header": {
+    "accessibility": {
+      "mainNavigation": "Main",
+      "mobileNavigation": "Mobile",
+      "home": "Home",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "navigation": {
+      "expertise": "Expertise",
+      "methodologies": "Methodologies",
+      "verticals": "Verticals",
+      "impact": "Impact",
+      "studio": "Studio"
+    },
+    "buttons": {
+      "bookCall": "Book a call"
+    },
+    "Expertise": {
+      "columns": [
+        {
+          "title": "Sales",
+          "links": [
+            {
+              "label": "CRM",
+              "href": "#"
+            },
+            {
+              "label": "Estimating Software",
+              "href": "#"
+            },
+            {
+              "label": "Cost Catalog & Templates",
+              "href": "#"
+            },
+            {
+              "label": "Bid Requests",
+              "href": "#"
+            },
+            {
+              "label": "Client Dashboard",
+              "href": "#"
+            },
+            {
+              "label": "Magic Link form",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Projects",
+          "links": [
+            {
+              "label": "Materials selection",
+              "href": "#"
+            },
+            {
+              "label": "Bill of Materials",
+              "href": "#"
+            },
+            {
+              "label": "Change Orders",
+              "href": "#"
+            },
+            {
+              "label": "Files & Documents",
+              "href": "#"
+            },
+            {
+              "label": "Construction Reports",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Finances",
+          "links": [
+            {
+              "label": "Invoices",
+              "href": "#"
+            },
+            {
+              "label": "Expense Management",
+              "href": "#"
+            },
+            {
+              "label": "Purchase Orders & Bills",
+              "href": "#"
+            },
+            {
+              "label": "Budget",
+              "href": "#"
+            },
+            {
+              "label": "QuickBooks integration",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Crews",
+          "links": [
+            {
+              "label": "Mobile App",
+              "href": "#"
+            },
+            {
+              "label": "Scheduling",
+              "href": "#"
+            },
+            {
+              "label": "To-Dos",
+              "href": "#"
+            },
+            {
+              "label": "Timesheets",
+              "href": "#"
+            },
+            {
+              "label": "Daily Logs",
+              "href": "#"
+            },
+            {
+              "label": "Users & Permissions",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "buttons": {
+        "browseAllFeatures": "Browse all features",
+        "buildingNext": "What we’re building next?",
+        "tryItOut": "Try it out"
+      },
+      "media": {
+        "image": "/header/expertise-banner-1.webp",
+        "imageAlt": "",
+        "title": "Billdr Secures $3.2M to Power the AI Future of Construction"
+      }
+    },
+    "Impact": {
+      "resourceCenter": {
+        "image": "/header/impact-banner-1.webp",
+        "imageAlt": "",
+        "title": "Resource Center",
+        "description": "Learn how modern, intelligent billing works",
+        "button": "Explore resources"
+      },
+      "exploreTitle": "Explore",
+      "explore": [
+        {
+          "label": "Webinars",
+          "description": "Sessions with Tabs and industry experts",
+          "href": "#"
+        },
+        {
+          "label": "Blog",
+          "description": "News and insights from our team",
+          "href": "#"
+        },
+        {
+          "label": "Videos",
+          "description": "Watch Tabs in action",
+          "href": "#"
+        },
+        {
+          "label": "Guides",
+          "description": "Explore our comprehensive guides",
+          "href": "#"
+        },
+        {
+          "label": "Docs",
+          "description": "Learn how to get started with Tabs",
+          "href": "#",
+          "external": true
+        }
+      ],
+      "updates": [
+        {
+          "title": "Monthly Product Releases",
+          "description": "The latest updates from Tabs",
+          "href": "#",
+          "image": "/header/impact-banner-2.webp",
+          "imageAlt": ""
+        },
+        {
+          "title": "Release Notes",
+          "description": "Keep up with Tabs’ latest product news",
+          "href": "#",
+          "image": "/header/impact-banner-3.webp",
+          "imageAlt": ""
+        }
+      ]
+    },
+    "Methodologies": {
+      "columns": [
+        {
+          "title": "Product",
+          "items": [
+            {
+              "key": "conversationalAnalytics",
+              "label": "Conversational analytics",
+              "description": "Ask AI questions in plain English",
+              "icon": "helpCircle",
+              "href": "#"
+            },
+            {
+              "key": "dataApps",
+              "label": "Data apps",
+              "description": "Build apps on governed data",
+              "icon": "gripVertical",
+              "href": "#"
+            },
+            {
+              "key": "metricsCatalog",
+              "label": "Metrics catalog",
+              "description": "Every KPI in one trusted place",
+              "icon": "chartBar",
+              "href": "#"
+            },
+            {
+              "key": "embeddedAnalytics",
+              "label": "Embedded analytics",
+              "description": "AI-powered insights anywhere",
+              "icon": "share",
+              "href": "#"
+            },
+            {
+              "key": "interactiveDashboards",
+              "label": "Interactive dashboards",
+              "description": "Dig into every number",
+              "icon": "layoutDashboard",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Platform",
+          "items": [
+            {
+              "key": "contextLayer",
+              "label": "Context layer",
+              "description": "One source of truth for agents",
+              "icon": "stack2",
+              "href": "#"
+            },
+            {
+              "key": "analyticsAsCode",
+              "label": "Analytics as code",
+              "description": "Build dashboards and apps in code",
+              "icon": "code",
+              "href": "#"
+            },
+            {
+              "key": "selfImprovingAnalytics",
+              "label": "Self-improving analytics",
+              "description": "Automate maintenance",
+              "icon": "trendingUp",
+              "href": "#"
+            },
+            {
+              "key": "integrations",
+              "label": "Integrations",
+              "description": "Use the tools you already love",
+              "icon": "components",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "items": [
+            {
+              "key": "changelog",
+              "label": "Changelog",
+              "description": "Check out our latest product updates",
+              "icon": "list",
+              "href": "#"
+            },
+            {
+              "key": "tryLiveDemo",
+              "label": "Try live demo",
+              "description": "Give Lightdash a go",
+              "icon": "chevronRight",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "media": {
+        "image": "/header/methodologies-banner-1.webp",
+        "imageAlt": "banner",
+        "title": "Billdr Secures $3.2M to Power the AI Future of Construction",
+        "href": "#"
+      }
+    },
+    "Verticals": {
+      "productsTitle": "Products",
+      "platformTitle": "Platform",
+      "products": [
+        {
+          "key": "billing",
+          "label": "Billing",
+          "description": "Send invoices automatically from contracts",
+          "icon": "creditCard",
+          "href": "#"
+        },
+        {
+          "key": "collections",
+          "label": "Collections",
+          "description": "Slash DSO with faster collections",
+          "icon": "calendarCheck",
+          "href": "#"
+        },
+        {
+          "key": "revenueRecognition",
+          "label": "Revenue Recognition",
+          "description": "Stay compliant across complex and changing revenue models",
+          "icon": "chartBar",
+          "href": "#"
+        },
+        {
+          "key": "reporting",
+          "label": "Reporting",
+          "description": "Turn clarity into smarter decisions",
+          "icon": "fileText",
+          "href": "#"
+        },
+        {
+          "key": "payments",
+          "label": "Payments",
+          "description": "Embedded payments built into your revenue platform",
+          "icon": "cashBanknote",
+          "href": "#"
+        }
+      ],
+      "platform": [
+        {
+          "label": "Tabs AI OS for Revenue",
+          "description": "Run any revenue model with AI at the core",
+          "href": "#"
+        },
+        {
+          "label": "AI Agents",
+          "description": "Extend your team with always-learning AI",
+          "href": "#"
+        },
+        {
+          "label": "Integrations",
+          "description": "Save time and avoid errors with an integrated finance stack",
+          "href": "#"
+        },
+        {
+          "label": "Developer Tools",
+          "description": "Build on Tabs with our API and MCP",
+          "href": "#"
+        }
+      ],
+      "guide": {
+        "eyebrow": "Guide",
+        "title": "What is Revenue Automation?",
+        "button": "Read the docs",
+        "href": "https://example.com"
+      },
+      "cards": [
+        {
+          "title": "Monthly Product Releases",
+          "description": "The latest updates from Tabs",
+          "image": "/header/vertical-banner-1.webp",
+          "imageAlt": "",
+          "href": "#"
+        },
+        {
+          "title": "Release Notes",
+          "description": "Keep up with Tabs’ latest product news",
+          "image": "/header/vertical-banner-2.webp",
+          "imageAlt": "",
+          "href": "#"
+        }
+      ]
+    }
+  },
   "Hero": {
-    "title": "Make your Revenue",
-    "subtitle": "Streaming, immersive and production tools built for brands that want to be seen.",
-    "btnLabel": "Start a project"
+    "headline": "Stop chasing opens. Start filling calendars.",
+    "copy": "We run the campaigns that fill your calendar with qualified conversations, from first list to booked meeting.",
+    "primaryCta": "Book a call",
+    "secondaryCta": "See our work",
+    "playVideoLabel": "Play video",
+    "pauseVideoLabel": "Pause video",
+    "stats": {
+      "bookedMeetings": {
+        "value": "3.4x",
+        "label": "More booked meetings"
+      },
+      "replyRate": {
+        "value": "42%",
+        "label": "Average reply rate"
+      },
+      "firstMeeting": {
+        "value": "14 days",
+        "label": "To first meeting"
+      }
+    }
+  },
+  "Section_2": {
+    "title": "Featured Expertise. Proven Results.",
+    "lead": "Every engagement begins with deep discovery and ends with measurable business impact.",
+    "projects": {
+      "saasPipeline": {
+        "title": "SaaS Pipeline Acceleration",
+        "description": "A BANT lead generation program that gave a growing SaaS team a steady flow of sales-ready conversations.",
+        "tags": {
+          "bantLeadGen": "BANT Lead Gen",
+          "sqlGeneration": "SQL Generation"
+        }
+      },
+      "fintechExecutive": {
+        "title": "FinTech Executive Reach",
+        "description": "Booked meetings with senior decision-makers at target accounts through account-based outreach.",
+        "tags": {
+          "executiveAppointments": "Executive Appointments",
+          "abm": "ABM"
+        }
+      },
+      "healthcareWebinar": {
+        "title": "Healthcare Webinar Series",
+        "description": "A webinar program that filled every session with the right audience and followed up on each lead.",
+        "tags": {
+          "webinarAcceleration": "Webinar Acceleration",
+          "emailMarketing": "Email Marketing"
+        }
+      }
+    }
+  },
+  "Section_3": {
+    "eyebrow": "Our process",
+    "title": "Every campaign starts with the list",
+    "lead": "Most outbound fails because of the data and the setup, not the copy. We build the right audience first, write second and send last. Every week you see replies and booked meetings, not only opens and clicks.",
+    "outputPrefix": "You get: ",
+    "cta": "Book a strategy call",
+    "images": {
+      "mainAlt": "Our team reviewing campaign results together",
+      "oneAlt": "A campaign dashboard showing replies and booked meetings",
+      "twoAlt": "An email sequence being written and reviewed",
+      "bannerAlt": "Demand generation statistics"
+    },
+    "stats": {
+      "replyRate": {
+        "value": "4–8%",
+        "label": "Typical positive reply rate"
+      },
+      "meetings": {
+        "value": "20+",
+        "label": "Qualified meetings per month"
+      },
+      "firstMeeting": {
+        "value": "21 days",
+        "label": "From kickoff to first meeting"
+      }
+    },
+    "steps": {
+      "audience": {
+        "name": "Audience",
+        "when": "Week 1",
+        "text": "We define your ideal customer profile, build the account and contact list, and verify every email. We also set up sending domains, inboxes, SPF, DKIM and DMARC so your mail lands in the inbox, not spam.",
+        "output": "Verified prospect list + warmed inboxes"
+      },
+      "messaging": {
+        "name": "Messaging",
+        "when": "Week 2",
+        "text": "We write cold email and LinkedIn sequences plus a focused landing page around one clear offer. Two angles run side by side so data, not opinion, decides which one scales.",
+        "output": "Multi-step sequences + landing page"
+      },
+      "launch": {
+        "name": "Launch",
+        "when": "Week 3",
+        "text": "Campaigns go out in small batches. We watch deliverability, bounce rate and replies daily, route positive replies to your sales team fast, and fix issues before they cost you reputation.",
+        "output": "Live campaigns + reply handling"
+      },
+      "reporting": {
+        "name": "Reporting",
+        "when": "Every week",
+        "text": "One short note: emails sent, reply rate, meetings booked, what we changed and what we test next. You can tie every number back to pipeline.",
+        "output": "Weekly report + next-step plan"
+      }
+    },
+    "quote": {
+      "text": "We stopped guessing where our next deals would come from. Within the first month we had qualified meetings on the calendar, and our sales team finally had a predictable pipeline.",
+      "name": "Client name",
+      "role": "Head of Sales, Company"
+    }
+  },
+  "Section_4": {
+    "title": "Measurable impact across",
+    "titleAccent": "every campaign",
+    "description": "The results our B2B clients see from demand generation programs built around their buyers.",
+    "metrics": {
+      "qualifiedLeads": {
+        "suffix": "k+",
+        "label": "Qualified leads delivered",
+        "tag": "Scale"
+      },
+      "campaignsOnSchedule": {
+        "suffix": "%",
+        "label": "Campaigns delivered on schedule"
+      },
+      "returnOnSpend": {
+        "suffix": "x",
+        "label": "Average return on campaign spend"
+      },
+      "industriesServed": {
+        "suffix": "+",
+        "label": "B2B industries served"
+      },
+      "mediaProperties": {
+        "suffix": "",
+        "label": "Media properties in our network"
+      }
+    }
+  },
+  "Section_5": {
+    "rows": {
+      "demandGen": {
+        "eyebrow": "For demand gen teams",
+        "title": "Launch campaigns with confidence",
+        "body": "Every campaign is checked from audience match to lead validation, so what reaches sales is ready to talk.",
+        "ctaLabel": "Explore lead generation",
+        "visual": {
+          "title": "Campaign launch checklist",
+          "rows": {
+            "audienceMatch": {
+              "label": "Audience match",
+              "value": "Approved"
+            },
+            "bantCriteria": {
+              "label": "BANT criteria",
+              "value": "Verified"
+            },
+            "leadValidation": {
+              "label": "Lead validation",
+              "value": "Done in 48 hrs"
+            },
+            "crmHandoff": {
+              "label": "CRM handoff",
+              "value": "Confirmed"
+            }
+          },
+          "stat": {
+            "suffix": "%",
+            "label": "Leads accepted by sales"
+          }
+        }
+      },
+      "growthLeaders": {
+        "eyebrow": "For growth leaders",
+        "title": "Plan, launch and scale",
+        "body": "We map the full program timeline up front, so every stakeholder knows what happens next and when.",
+        "ctaLabel": "Explore our methodology",
+        "visual": {
+          "title": "Your path to pipeline",
+          "weeksUnit": "{count} weeks",
+          "stages": {
+            "discovery": {
+              "label": "Discovery & setup"
+            },
+            "launch": {
+              "label": "Launch & optimize"
+            }
+          },
+          "thenBadge": "Then",
+          "note": "Qualified leads flowing by week five"
+        }
+      }
+    }
+  },
+  "Section_6": {
+    "eyebrow": "Case studies",
+    "title": "Results our clients can point to",
+    "description": "A closer look at how we plan, launch and measure campaigns that move pipeline.",
+    "cta": "Read case study",
+    "featured": {
+      "company": "CXO Tech Hub",
+      "tags": "Artificial Intelligence / Enterprise Solutions",
+      "title": "Workflow Automation for the Digital Age.",
+      "subtitle": "How to automate your workflow with AI."
+    },
+    "items": {
+      "dataCenterAllianz": {
+        "company": "Data Center Allianz",
+        "tags": "Data Migration / Software Solutions",
+        "title": "Enhance data migration with AI.",
+        "subtitle": "A data migration platform toward a data-driven future."
+      },
+      "digitalTechnologi": {
+        "company": "Digital Technologi",
+        "tags": "Artificial Intelligence / Data Solutions",
+        "title": "Strategic AI for a future-proof business.",
+        "subtitle": "Mastering AI for more efficient operations."
+      }
+    }
+  },
+  "Section_7": {
+    "eyebrow": "Global footprint",
+    "title": "Connected teams across 5 markets",
+    "lead": "Two-way collaboration across India, North America, Europe, the Middle East, and Asia-Pacific with local-hours alignment and regional hubs.",
+    "mapAriaLabel": "Connections between {countries}",
+    "locations": {
+      "india": "India",
+      "unitedStates": "United States",
+      "unitedKingdom": "United Kingdom",
+      "uae": "UAE",
+      "philippines": "Philippines"
+    }
+  },
+  "Section_8": {
+    "eyebrow": "Courses",
+    "title": "Learn the craft behind every great design",
+    "description": "Hands-on courses taught by working designers, built to fit around your schedule.",
+    "socialProof": "Join 40,000+ makers learning with us",
+    "avatars": {
+      "jd": "JD",
+      "sl": "SL",
+      "mv": "MV"
+    },
+    "cards": {
+      "designFundamentals": {
+        "tag": "Beginner",
+        "title": "Design Fundamentals",
+        "subtitle": "Standing Deposit Facility (Banking): A Reserve Bank of India (RBI) monetary policy tool introduced in April 2022 that lets commercial banks park surplus cash with the RBI without needing government securities as collateral.",
+        "imageAlt": "Designers collaborating at a shared desk",
+        "ctaText": "Get started"
+      },
+      "advancedMotion": {
+        "tag": "Advanced",
+        "title": "Advanced Motion",
+        "subtitle": "Standing Deposit Facility (Banking): A Reserve Bank of India (RBI) monetary policy tool introduced in April 2022 that lets commercial banks park surplus cash with the RBI without needing government securities as collateral.",
+        "imageAlt": "Designer working on a laptop in a studio",
+        "ctaText": "Get started"
+      }
+    }
+  },
+  "Section_9": {
+    "eyebrow": "Curated stays",
+    "title": "Exclusive destinations",
+    "cta": "Explore destination",
+    "items": {
+      "alpineLodge": {
+        "id": "01",
+        "title": "Alpine Lodge",
+        "location": "Switzerland",
+        "description": "A secluded timber-and-glass sanctuary perched above the Engadin valley with direct ski-in access and thermal spa terraces.",
+        "alt": "Snowy mountains",
+        "stats": {
+          "elevation": {
+            "label": "Elevation",
+            "value": "2,140m"
+          },
+          "suites": {
+            "label": "Suites",
+            "value": "18"
+          },
+          "rating": {
+            "label": "Rating",
+            "value": "4.9 ★"
+          }
+        }
+      },
+      "desertOasis": {
+        "id": "02",
+        "title": "Desert Oasis",
+        "location": "Morocco",
+        "description": "Private rammed-earth pavilions framed by golden Sahara dunes, candlelit courtyards, and stargazing decks.",
+        "alt": "Desert dunes",
+        "stats": {
+          "area": {
+            "label": "Area",
+            "value": "42 ha"
+          },
+          "villas": {
+            "label": "Villas",
+            "value": "12"
+          },
+          "rating": {
+            "label": "Rating",
+            "value": "4.8 ★"
+          }
+        }
+      },
+      "coastalVilla": {
+        "id": "03",
+        "title": "Coastal Villa",
+        "location": "Amalfi Coast",
+        "description": "Cliffside limestone suites overlooking the Tyrrhenian Sea with private infinity pools and terraced lemon groves.",
+        "alt": "Coastal view",
+        "stats": {
+          "seaView": {
+            "label": "Sea View",
+            "value": "180°"
+          },
+          "suites": {
+            "label": "Suites",
+            "value": "14"
+          },
+          "rating": {
+            "label": "Rating",
+            "value": "5.0 ★"
+          }
+        }
+      },
+      "urbanLoft": {
+        "id": "04",
+        "title": "Urban Loft",
+        "location": "New York",
+        "description": "Double-height Tribeca penthouse featuring museum-grade interiors, private rooftop gardens, and panoramic skyline views.",
+        "alt": "City skyline",
+        "stats": {
+          "floor": {
+            "label": "Floor",
+            "value": "48th"
+          },
+          "space": {
+            "label": "Space",
+            "value": "380 m²"
+          },
+          "rating": {
+            "label": "Rating",
+            "value": "4.9 ★"
+          }
+        }
+      }
+    }
+  },
+  "CtaBanner": {
+    "image": "/home/cta-2.png",
+    "title": "Ready to fill your calendar with qualified conversations?",
+    "text": "Tell us about your pipeline goals and we’ll map the fastest route from first list to booked meeting.",
+    "ctaLabel": "Connect Now",
+    "avatarsAriaLabel": "Customer avatars",
+    "avatars": {
+      "oneAlt": "Customer avatar 1",
+      "twoAlt": "Customer avatar 2",
+      "threeAlt": "Customer avatar 3"
+    },
+    "stat": {
+      "value": "5.3K",
+      "label": "meetings booked for B2B teams"
+    }
   },
   "NotFound": {
     "code": "404",
@@ -15,5 +758,84 @@
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Please try again.",
     "retry": "Try again"
+  },
+  "Footer": {
+    "homeAriaLabel": "Go to homepage",
+    "description": "Demand generation and media solutions for B2B brands that want to be seen.",
+    "email": "njagani@revvknew.com",
+    "headings": {
+      "social": "Follow us",
+      "askAI": "Ask AI about us",
+      "mediaProperties": "Explore our media properties"
+    },
+    "navigation": {
+      "desktop": "Footer",
+      "mobile": "Footer mobile"
+    },
+    "linkGroups": {
+      "expertise": {
+        "title": "Expertise",
+        "links": {
+          "bantLeadGen": "BANT Lead Gen",
+          "executiveAppointments": "Executive Appointments",
+          "sqlGeneration": "SQL Generation",
+          "contentSyndication": "Content Syndication",
+          "emailMarketing": "Email Marketing"
+        }
+      },
+      "methodologies": {
+        "title": "Methodologies",
+        "links": {
+          "paidSocialOptimization": "Paid Social Optimization",
+          "whiteLabelReporting": "White-Label Reporting",
+          "webinarAcceleration": "Webinar Acceleration",
+          "inMarketMqlConversion": "In-Market MQL Conversion",
+          "abmAccountExpansion": "ABM Account Expansion"
+        }
+      },
+      "verticals": {
+        "title": "Verticals",
+        "links": {
+          "technologySaas": "Technology & SaaS",
+          "fintechFinancialServices": "FinTech & Financial Services",
+          "lifeSciencesHealthcare": "Life Sciences & Healthcare",
+          "retailConsumerGoods": "Retail & Consumer Goods",
+          "manufacturingIndustrials": "Manufacturing & Industrials"
+        }
+      },
+      "company": {
+        "title": "Company",
+        "links": {
+          "ourStudio": "Our Studio",
+          "growthScience": "Growth Science",
+          "clientSuccessStories": "Client Success Stories",
+          "roiValueTools": "ROI & Value Tools",
+          "complianceOutcomes": "Compliance & Outcomes"
+        }
+      }
+    },
+    "socialLinks": {
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "x": "X",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    },
+    "askAiLinks": {
+      "claude": "Claude",
+      "chatgpt": "ChatGPT",
+      "gemini": "Gemini"
+    },
+    "mediaProperties": {
+      "artificialIntelligenceInTech": "Artificial Intelligence in Tech",
+      "cxoTechHub": "CXO Tech Hub",
+      "dataCenterAllianz": "Data Center Allianz",
+      "digitalTechnologi": "Digital Technologi",
+      "finTechVire": "FinTech Vire",
+      "marTechAvenue": "MarTech Avenue"
+    },
+    "cookiePolicy": "Cookie Policy",
+    "privacyPolicy": "Privacy Policy",
+    "copyright": "© {year} Revvknew Media. All rights reserved."
   }
 }

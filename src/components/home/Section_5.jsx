@@ -1,56 +1,37 @@
 'use client';
 import { useMemo, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import { motion, MotionConfig, useInView } from 'motion/react';
-import { IconCheck, IconChevronRight } from '@tabler/icons-react';
+import { IconCheck, IconExternalLink } from '@tabler/icons-react';
 import { cn } from '@/lib/cn';
-import Link from 'next/link';
+import { Button } from '../ui/Button';
 
 const EASE = [0.42, 0, 0, 1];
 const REVEAL_EASE = [0.22, 1, 0.36, 1];
 
-const BTN_OUTLINE =
-  'group/btn inline-flex h-11 items-center justify-center gap-2 rounded-md border border-foreground/20 bg-transparent px-5 text-sm font-medium whitespace-nowrap text-foreground transition-colors duration-200 outline-none hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
-
-const ROWS = [
+const ROW_CONFIGS = [
   {
+    key: 'demandGen',
     tone: 'primary',
-    eyebrow: 'For demand gen teams',
-    title: 'Launch campaigns with confidence',
-    body: 'Every campaign is checked from audience match to lead validation, so what reaches sales is ready to talk.',
-    cta: { label: 'Explore lead generation', href: '#bant-lead-gen' },
+    href: '#bant-lead-gen',
     visual: 'checklist',
-    data: {
-      title: 'Campaign launch checklist',
-      rows: [
-        { label: 'Audience match', value: 'Approved' },
-        { label: 'BANT criteria', value: 'Verified' },
-        { label: 'Lead validation', value: 'Done in 48 hrs' },
-        { label: 'CRM handoff', value: 'Confirmed' },
-      ],
-      stat: { value: 98, suffix: '%', label: 'Leads accepted by sales' },
-    },
+    rowKeys: ['audienceMatch', 'bantCriteria', 'leadValidation', 'crmHandoff'],
+    statValue: 98,
   },
   {
+    key: 'growthLeaders',
     tone: 'surface',
     reverse: true,
-    eyebrow: 'For growth leaders',
-    title: 'Plan, launch and scale',
-    body: 'We map the full program timeline up front, so every stakeholder knows what happens next and when.',
-    cta: { label: 'Explore our methodology', href: '#our-philosophy' },
+    href: '#our-philosophy',
     visual: 'timeline',
-    data: {
-      title: 'Your path to pipeline',
-      stages: [
-        { label: 'Discovery & setup', weeks: 2 },
-        { label: 'Launch & optimize', weeks: 3 },
-      ],
-      total: 5,
-      note: 'Qualified leads flowing by week five',
-    },
+    stageConfigs: [
+      { key: 'discovery', weeks: 2 },
+      { key: 'launch', weeks: 3 },
+    ],
+    total: 5,
   },
 ];
 
-/* ---------- Copy reveal ---------- */
 const copyContainer = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
@@ -61,7 +42,6 @@ const copyItem = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: REVEAL_EASE } },
 };
 
-/* ---------- Odometer ---------- */
 function Reel({ digit, lh, delay }) {
   return (
     <span className="inline-block overflow-hidden align-top" style={{ height: lh }}>
@@ -103,7 +83,6 @@ function Odometer({ value, size, run, suffix = '' }) {
   );
 }
 
-/* ---------- Visuals ---------- */
 function ChecklistVisual({ title, rows, stat, inView }) {
   const show = inView ? { opacity: 1, y: 0 } : undefined;
 
@@ -164,7 +143,7 @@ function ChecklistVisual({ title, rows, stat, inView }) {
   );
 }
 
-function TimelineVisual({ title, stages, total, note, inView }) {
+function TimelineVisual({ title, weeksLabel, stages, total, thenLabel, note, inView }) {
   // Each bar starts where the previous one ends.
   const bars = useMemo(
     () =>
@@ -184,7 +163,7 @@ function TimelineVisual({ title, stages, total, note, inView }) {
     >
       <div className="flex items-baseline justify-between text-sm">
         <span className="font-medium">{title}</span>
-        <span className="text-muted-foreground">{total} weeks</span>
+        <span className="text-muted-foreground">{weeksLabel}</span>
       </div>
 
       <div className="mt-4 flex h-10 overflow-hidden rounded-lg bg-muted">
@@ -225,7 +204,7 @@ function TimelineVisual({ title, stages, total, note, inView }) {
         transition={{ delay: 1.6, duration: 0.6 }}
       >
         <span className="rounded-sm bg-foreground px-1.5 py-0.5 text-xs font-medium text-background">
-          Then
+          {thenLabel}
         </span>
         {note}
       </motion.p>
@@ -235,7 +214,6 @@ function TimelineVisual({ title, stages, total, note, inView }) {
 
 const VISUALS = { checklist: ChecklistVisual, timeline: TimelineVisual };
 
-/* Decorative vertical lines on both edges of the visual panel */
 function EdgeLines({ side, direction }) {
   return (
     <div
@@ -251,7 +229,6 @@ function EdgeLines({ side, direction }) {
   );
 }
 
-/* ---------- Feature row ---------- */
 function FeatureRow({ eyebrow, title, body, cta, visual, data, reverse, tone }) {
   const rowRef = useRef(null);
   const inView = useInView(rowRef, { once: true, margin: '0px 0px -25% 0px' });
@@ -280,13 +257,21 @@ function FeatureRow({ eyebrow, title, body, cta, visual, data, reverse, tone }) 
         </motion.p>
         {cta && (
           <motion.div variants={copyItem} className="mt-7">
-            <Link href={cta.href} className={BTN_OUTLINE}>
+            <Button
+              size="xl"
+              pill
+              variant="outline"
+              as="a"
+              href={cta.href}
+              target="_blank"
+              rel="noreferrer"
+
+              rightIcon={<IconExternalLink stroke={2} />}
+              iconMotion="external"
+              className="mt-2 justify-self-start"
+            >
               {cta.label}
-              <IconChevronRight
-                className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 motion-reduce:transform-none"
-                aria-hidden="true"
-              />
-            </Link>
+            </Button>
           </motion.div>
         )}
       </motion.div>
@@ -311,11 +296,67 @@ function FeatureRow({ eyebrow, title, body, cta, visual, data, reverse, tone }) 
 }
 
 export function Section_5() {
+  const t = useTranslations('Section_5');
+
+  const rows = useMemo(
+    () => [
+      {
+        tone: ROW_CONFIGS[0].tone,
+        eyebrow: t(`rows.${ROW_CONFIGS[0].key}.eyebrow`),
+        title: t(`rows.${ROW_CONFIGS[0].key}.title`),
+        body: t(`rows.${ROW_CONFIGS[0].key}.body`),
+        cta: {
+          label: t(`rows.${ROW_CONFIGS[0].key}.ctaLabel`),
+          href: ROW_CONFIGS[0].href,
+        },
+        visual: ROW_CONFIGS[0].visual,
+        data: {
+          title: t(`rows.${ROW_CONFIGS[0].key}.visual.title`),
+          rows: ROW_CONFIGS[0].rowKeys.map((rowKey) => ({
+            label: t(`rows.${ROW_CONFIGS[0].key}.visual.rows.${rowKey}.label`),
+            value: t(`rows.${ROW_CONFIGS[0].key}.visual.rows.${rowKey}.value`),
+          })),
+          stat: {
+            value: ROW_CONFIGS[0].statValue,
+            suffix: t(`rows.${ROW_CONFIGS[0].key}.visual.stat.suffix`),
+            label: t(`rows.${ROW_CONFIGS[0].key}.visual.stat.label`),
+          },
+        },
+      },
+      {
+        tone: ROW_CONFIGS[1].tone,
+        reverse: ROW_CONFIGS[1].reverse,
+        eyebrow: t(`rows.${ROW_CONFIGS[1].key}.eyebrow`),
+        title: t(`rows.${ROW_CONFIGS[1].key}.title`),
+        body: t(`rows.${ROW_CONFIGS[1].key}.body`),
+        cta: {
+          label: t(`rows.${ROW_CONFIGS[1].key}.ctaLabel`),
+          href: ROW_CONFIGS[1].href,
+        },
+        visual: ROW_CONFIGS[1].visual,
+        data: {
+          title: t(`rows.${ROW_CONFIGS[1].key}.visual.title`),
+          weeksLabel: t(`rows.${ROW_CONFIGS[1].key}.visual.weeksUnit`, {
+            count: ROW_CONFIGS[1].total,
+          }),
+          stages: ROW_CONFIGS[1].stageConfigs.map((stage) => ({
+            label: t(`rows.${ROW_CONFIGS[1].key}.visual.stages.${stage.key}.label`),
+            weeks: stage.weeks,
+          })),
+          total: ROW_CONFIGS[1].total,
+          thenLabel: t(`rows.${ROW_CONFIGS[1].key}.visual.thenBadge`),
+          note: t(`rows.${ROW_CONFIGS[1].key}.visual.note`),
+        },
+      },
+    ],
+    [t],
+  );
+
   return (
     <MotionConfig reducedMotion="user">
       <section id="methodology" className="section-padding w-full bg-background text-foreground">
         <div className="content-container flex flex-col gap-24">
-          {ROWS.map((row) => (
+          {rows.map((row) => (
             <FeatureRow key={row.title} {...row} />
           ))}
         </div>

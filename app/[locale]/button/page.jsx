@@ -1,5 +1,4 @@
 'use client';
-import * as React from 'react';
 import {
   IconArrowRight,
   IconArrowLeft,
@@ -17,7 +16,8 @@ import {
   IconUpload,
   IconX,
 } from '@tabler/icons-react';
-import { Button } from '../ui/Button';
+import { useState } from 'react';
+import { Button } from '../../../src/components/ui/Button';
 
 const stroke = 1.75;
 
@@ -33,14 +33,13 @@ function Block({ title, note, children }) {
   );
 }
 
-export default function ButtonPreview() {
-  const [saving, setSaving] = React.useState(false);
+export default function Page() {
+  const [saving, setSaving] = useState(false);
 
   const fakeSave = () => {
     setSaving(true);
     setTimeout(() => setSaving(false), 1800);
   };
-
   return (
     <div className="content-container section-padding space-y-6">
       {/* 1. Every variant */}

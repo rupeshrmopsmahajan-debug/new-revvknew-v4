@@ -2,27 +2,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Button } from '../ui/Button';
-import { IconArrowRight } from '@tabler/icons-react';
+import { IconArrowRight, IconCirclePlay, IconCircleStop } from '@tabler/icons-react';
 
 const VIDEO_SRC = '/home/hero.mp4';
 const POSTER = '/home/hero-banner.webp';
 
-const EYEBROW = 'Done-for-you outbound for B2B teams';
-const HEADLINE = 'Stop chasing opens. Start filling calendars.';
-const COPY =
-  'We run the campaigns that fill your calendar with qualified conversations, from first list to booked meeting.';
-
-// Replace with your real numbers
-const STATS = [
-  { value: '3.4x', label: 'More booked meetings' },
-  { value: '42%', label: 'Average reply rate' },
-  { value: '14 days', label: 'To first meeting' },
-];
+const STAT_KEYS = ['bookedMeetings', 'replyRate', 'firstMeeting'];
 
 const headlineBase = 'max-w-[26ch] leading-[1.02] font-medium tracking-tight text-balance';
-
-/* ---------- hooks ---------- */
 
 function useMediaQuery(query) {
   const subscribe = useCallback(
@@ -40,7 +29,6 @@ function useMediaQuery(query) {
   );
 }
 
-// false on the server and during hydration, true afterwards
 const noopSubscribe = () => () => {};
 function useHydrated() {
   return useSyncExternalStore(
@@ -56,7 +44,6 @@ function useVideoToggle(autoPlay) {
   const [ready, setReady] = useState(false);
   const userPaused = useRef(!autoPlay);
 
-  // not named `ref`, so the React Compiler doesn't treat the returned object as ref-like
   const attachVideo = useCallback((node) => {
     setEl(node);
     if (!node) {
@@ -96,7 +83,7 @@ function useVideoToggle(autoPlay) {
     () => ({
       onPlay: () => setPlaying(true),
       onPause: () => setPlaying(false),
-      onPlaying: () => setReady(true), // first real frame is on screen
+      onPlaying: () => setReady(true),
     }),
     [],
   );
@@ -133,61 +120,48 @@ function useScrollProgressFallback(sectionRef, enabled) {
   }, [sectionRef, enabled]);
 }
 
-/* ---------- small pieces ---------- */
-
 function PlayToggle({ playing, onToggle, className = '' }) {
+  const t = useTranslations('Hero');
+
   return (
     <button
       type="button"
       onClick={onToggle}
-      aria-label={playing ? 'Pause video' : 'Play video'}
-      className={`absolute z-30 inline-flex size-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${className}`}
+      aria-label={playing ? t('pauseVideoLabel') : t('playVideoLabel')}
+      className={`absolute z-30 inline-flex size-14 cursor-pointer items-center justify-center rounded-full text-white/40 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${className}`}
     >
-      <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-        {playing ? (
-          <>
-            <rect x="1" y="0" width="4" height="16" rx="1" />
-            <rect x="9" y="0" width="4" height="16" rx="1" />
-          </>
-        ) : (
-          <path d="M2 1.2v13.6a.6.6 0 0 0 .92.5l10.2-6.8a.6.6 0 0 0 0-1L2.92.7A.6.6 0 0 0 2 1.2Z" />
-        )}
-      </svg>
+      {playing ? (
+        <>
+          <IconCircleStop stroke={1} size={10} className="size-10" />
+        </>
+      ) : (
+        <IconCirclePlay stroke={1} className="size-10" />
+      )}
     </button>
   );
 }
 
-function Eyebrow() {
-  return (
-    <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-foreground backdrop-blur-sm">
-      <span className="relative flex size-2">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
-        <span className="relative inline-flex size-2 rounded-full bg-primary" />
-      </span>
-      {EYEBROW}
-    </span>
-  );
-}
-
 function Stats({ className = '' }) {
+  const t = useTranslations('Hero');
+
   return (
     <dl className={`flex items-start gap-8 ${className}`}>
-      {STATS.map((s) => (
-        <div key={s.label} className="grid gap-1">
-          <dt className="order-2 text-xs text-muted-foreground">{s.label}</dt>
-          <dd className="text-2xl leading-none font-medium tracking-tight text-foreground">
-            {s.value}
-          </dd>
-        </div>
-      ))}
+      {STAT_KEYS.map((key) => {
+        const label = t(`stats.${key}.label`);
+        const value = t(`stats.${key}.value`);
+        return (
+          <div key={key} className="grid gap-1">
+            <dt className="order-2 text-xs text-muted-foreground">{label}</dt>
+            <dd className="text-2xl leading-none font-medium tracking-tight text-foreground">
+              {value}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
 
-/**
- * Poster (real <Image>) sits underneath, the video mounts on top with
- * opacity-0 and fades in once it is actually playing.
- */
 function HeroMedia({
   enabled,
   autoPlay,
@@ -230,6 +204,8 @@ function HeroMedia({
 }
 
 function HeroCopy({ onVideo = false }) {
+  const t = useTranslations('Hero');
+
   return (
     <div className="grid max-w-[50ch] gap-5">
       <p
@@ -237,15 +213,15 @@ function HeroCopy({ onVideo = false }) {
           onVideo ? 'text-white/85' : 'text-muted-foreground'
         }`}
       >
-        {COPY}
+        {t('copy')}
       </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link href="#contact">
-          <Button size="xl" pill rightIcon={<IconArrowRight stroke="1.75" />} iconMotion="arrow">
-            Book a call
+        <Link href="">
+          <Button size="xl" pill rightIcon={<IconArrowRight stroke={2} />} iconMotion="arrow">
+            {t('primaryCta')}
           </Button>
         </Link>
-        <Link href="#work">
+        <Link href="">
           <Button
             variant="link"
             className={
@@ -254,7 +230,7 @@ function HeroCopy({ onVideo = false }) {
                 : 'text-foreground decoration-foreground/30 hover:decoration-primary'
             }
           >
-            See our work
+            {t('secondaryCta')}
           </Button>
         </Link>
       </div>
@@ -262,10 +238,8 @@ function HeroCopy({ onVideo = false }) {
   );
 }
 
-/* ---------- layouts ---------- */
-
-// Mobile + reduced motion
 function StaticHero({ reduced, enabled }) {
+  const t = useTranslations('Hero');
   const { attachVideo, playing, ready, toggle, events } = useVideoToggle(!reduced);
 
   return (
@@ -273,8 +247,7 @@ function StaticHero({ reduced, enabled }) {
       id="hero-section"
       className="content-container section-padding motion-reduce:block sm:hidden"
     >
-      <Eyebrow />
-      <h1 className={`${headlineBase} text-[clamp(30px,9vw,56px)]`}>{HEADLINE}</h1>
+      <h1 className={`${headlineBase} text-[clamp(30px,9vw,56px)]`}>{t('headline')}</h1>
 
       <div className="relative mt-8 aspect-video overflow-hidden rounded-xl">
         <HeroMedia
@@ -302,8 +275,8 @@ function StaticHero({ reduced, enabled }) {
   );
 }
 
-// Desktop scroll-pinned
 function PinnedHero({ enabled }) {
+  const t = useTranslations('Hero');
   const sectionRef = useRef(null);
   const { attachVideo, playing, ready, toggle, events } = useVideoToggle(true);
 
@@ -320,8 +293,7 @@ function PinnedHero({ enabled }) {
           <div className="relative h-full">
             <div className="hero-head absolute inset-x-0 top-[max(2rem,6svh)] z-20 flex items-end justify-between gap-10 will-change-[transform,opacity]">
               <div>
-                <Eyebrow />
-                <h1 className={`${headlineBase} text-[min(4vw,7svh,3.75rem)]`}>{HEADLINE}</h1>
+                <h1 className={`${headlineBase} text-[min(4vw,7svh,3.75rem)]`}>{t('headline')}</h1>
               </div>
               <Stats className="hidden pb-2 lg:flex" />
             </div>
@@ -343,7 +315,7 @@ function PinnedHero({ enabled }) {
 
           <div className="hero-content content-container absolute inset-x-0 bottom-0 grid gap-4 pb-[calc(var(--gap)+var(--pad)+0.75rem)] text-white will-change-[transform,opacity]">
             <p aria-hidden="true" className={`${headlineBase} text-[clamp(28px,4vw,60px)]`}>
-              {HEADLINE}
+              {t('headline')}
             </p>
             <HeroCopy onVideo />
           </div>
@@ -355,15 +327,11 @@ function PinnedHero({ enabled }) {
   );
 }
 
-/* ---------- export ---------- */
-
 export function Hero() {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const isWide = useMediaQuery('(min-width: 640px)');
   const hydrated = useHydrated();
 
-  // Both layouts are always in the HTML (CSS picks one), so there's no
-  // layout swap after hydration. Only the active layout mounts its <video>.
   const pinnedOn = hydrated && isWide && !reduced;
   const staticOn = hydrated && (!isWide || reduced);
 

@@ -1,193 +1,228 @@
-import { IconArrowNarrowRight } from '@tabler/icons-react';
-import { Reveal } from '../ui/Reveal';
+import Image from 'next/image';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { IconExternalLink } from '@tabler/icons-react';
+import { Reveal } from '../ui/Reveal';
+import { Button } from '../ui/Button';
 
-function Tags({ children }) {
-  if (!children) return null;
+const dotColumn =
+  'hidden w-16 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block';
+
+const stretchedLink = 'outline-none after:absolute after:inset-0 after:content-[""]';
+
+const cardBase =
+  'group relative transition-colors duration-300 ease-out hover:bg-accent/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-inset motion-reduce:transition-none';
+
+function CaseStudyCta({ label }) {
   return (
-    <p className="mb-3 text-xs font-medium tracking-[0.14em] text-primary uppercase">{children}</p>
+    <Button
+      as="a"
+      href="https://example.com"
+      target="_blank"
+      rel="noreferrer"
+      variant="link"
+      rightIcon={<IconExternalLink stroke={2} />}
+      iconMotion="external"
+    >
+      {label}
+    </Button>
   );
 }
 
-function Cta() {
+function CaseStudyLogo({ src, company, className }) {
+  if (!src) return null;
   return (
-    <span className="inline-flex items-center gap-3 text-sm font-medium text-foreground">
-      Read case study
-      <span className="grid size-8 place-items-center rounded-full border border-border bg-card text-foreground transition-colors duration-300 ease-out group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-        <IconArrowNarrowRight
-          className="size-3.5 transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-0.5"
-          aria-hidden="true"
+    <Image
+      src={src}
+      alt={company}
+      width={160}
+      height={36}
+      className={`w-auto object-contain ${className}`}
+    />
+  );
+}
+
+function CaseStudyTitle({ item, headingClass }) {
+  return (
+    <h3 className={headingClass}>
+      <Link href={item.link} className={stretchedLink}>
+        {item.title}
+      </Link>
+      {item.subtitle && <span className="text-muted-foreground"> {item.subtitle}</span>}
+    </h3>
+  );
+}
+
+function FeaturedCaseStudy({ item, ctaLabel }) {
+  return (
+    <article
+      className={`${cardBase} grid gap-8 bg-card p-6 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12`}
+    >
+      <div className="flex flex-col justify-between gap-10">
+        <CaseStudyLogo src={item.logo} company={item.company} className="h-9 self-start" />
+
+        <div>
+          {item.tags && <p className="tag mb-4 inline-block">{item.tags}</p>}
+          <CaseStudyTitle
+            item={item}
+            headingClass="mb-6 text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-tight text-balance text-foreground"
+          />
+          <CaseStudyCta label={ctaLabel} />
+        </div>
+      </div>
+
+      {item.image && (
+        <Reveal
+          effect="aperture"
+          className="relative isolate aspect-14/9 overflow-hidden rounded-lg border border-border bg-muted"
+        >
+          <Image
+            src={item.image}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 45vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          />
+        </Reveal>
+      )}
+    </article>
+  );
+}
+
+function CaseStudyCard({ item, ctaLabel }) {
+  return (
+    <article
+      className={`${cardBase} flex h-full flex-col justify-between gap-10 bg-background p-6 sm:p-8 xl:gap-12`}
+    >
+      <div className="grid gap-6">
+        <CaseStudyLogo src={item.logo} company={item.company} className="h-8 self-start" />
+        {item.image && (
+          <Reveal
+            effect="aperture"
+            className="relative isolate aspect-16/10 overflow-hidden rounded-lg border border-border bg-card"
+          >
+            <Image
+              src={item.image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 400px, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </Reveal>
+        )}
+      </div>
+
+      <div>
+        {item.tags && <p className="tag mb-4 inline-block">{item.tags}</p>}
+        <CaseStudyTitle
+          item={item}
+          headingClass="mb-6 text-xl leading-snug font-medium tracking-tight text-balance text-foreground md:text-2xl"
         />
-      </span>
-    </span>
+        <CaseStudyCta label={ctaLabel} />
+      </div>
+    </article>
   );
 }
 
-const focusRing =
-  'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset';
-
-export const Casestudy5 = ({
-  eyebrow = 'Case studies',
-  title = 'Results our clients can point to',
-  description = 'A closer look at how we plan, launch and measure campaigns that move pipeline.',
+export function Casestudy5({
+  eyebrow,
+  title,
+  description,
+  ctaLabel,
   featuredCasestudy,
   casestudies = [],
-}) => {
+}) {
   if (!featuredCasestudy) return null;
 
   return (
-    <section id="case-studies" className="content-container section-padding">
-      <div className="mb-10 grid gap-4 lg:mb-14 lg:max-w-2xl">
-        <Reveal as="p" className="text-xs font-medium tracking-[0.14em] text-primary uppercase">
-          {eyebrow}
-        </Reveal>
-        <Reveal
-          as="h2"
-          className="text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.08] font-medium tracking-tight text-balance text-foreground"
-        >
+    <section
+      id="case-studies"
+      aria-labelledby="case-studies-title"
+      className="content-container section-padding"
+    >
+      <header className="section-head">
+        <p className="section-eyebrow">{eyebrow}</p>
+        <h2 id="case-studies-title" className="section-title">
           {title}
-        </Reveal>
-        <p className="text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-          {description}
-        </p>
-      </div>
+        </h2>
+        <p className="section-lead">{description}</p>
+      </header>
 
-      <Reveal className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-        {/* Featured */}
-        <Link
-          href={featuredCasestudy.link || '#'}
-          className={`group grid gap-8 bg-card p-6 transition-colors duration-300 ease-out hover:bg-accent/40 motion-reduce:transition-none sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12 ${focusRing}`}
-        >
-          <div className="flex flex-col justify-between gap-10">
-            {featuredCasestudy.logo && (
-              <img
-                src={featuredCasestudy.logo}
-                alt={featuredCasestudy.company || featuredCasestudy.title}
-                loading="lazy"
-                decoding="async"
-                className="h-9 w-auto self-start object-contain"
-              />
-            )}
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <FeaturedCaseStudy item={featuredCasestudy} ctaLabel={ctaLabel} />
 
-            <div>
-              <Tags>{featuredCasestudy.tags}</Tags>
-              <h3 className="mb-6 text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-tight text-balance text-foreground">
-                {featuredCasestudy.title}
-                {featuredCasestudy.subtitle && (
-                  <span className="text-muted-foreground"> {featuredCasestudy.subtitle}</span>
-                )}
-              </h3>
-              <Cta />
-            </div>
-          </div>
-
-          {featuredCasestudy.image && (
-            <div className="isolate overflow-hidden rounded-lg border border-border bg-background">
-              <img
-                src={featuredCasestudy.image}
-                alt={featuredCasestudy.title}
-                loading="lazy"
-                decoding="async"
-                className="aspect-14/9 size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-              />
-            </div>
-          )}
-        </Link>
-
-        {/* List */}
         {casestudies.length > 0 && (
           <div className="flex border-t border-border">
-            <div
-              aria-hidden="true"
-              className="hidden w-16 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
-            />
+            <div aria-hidden="true" className={dotColumn} />
 
-            <div className="grid flex-1 divide-y divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0 xl:border-x xl:border-border">
-              {casestudies.map((item, idx) => (
-                <Link
-                  key={item.company || item.title || idx}
-                  href={item.link || '#'}
-                  className={`group flex flex-col justify-between gap-10 bg-background p-6 transition-colors duration-300 ease-out hover:bg-accent/40 motion-reduce:transition-none sm:p-8 xl:gap-12 ${focusRing}`}
-                >
-                  <div className="grid gap-6">
-                    {item.logo && (
-                      <div className="flex items-center justify-between gap-4">
-                        <img
-                          src={item.logo}
-                          alt={item.company || item.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-8 w-auto object-contain"
-                        />
-                      </div>
-                    )}
-                    {item.image && (
-                      <div className="isolate overflow-hidden rounded-lg border border-border bg-card">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="aspect-16/10 size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <Tags>{item.tags}</Tags>
-                    <h3 className="mb-6 text-xl leading-snug font-medium tracking-tight text-balance text-foreground md:text-2xl">
-                      {item.title}
-                      {item.subtitle && (
-                        <span className="text-muted-foreground"> {item.subtitle}</span>
-                      )}
-                    </h3>
-                    <Cta />
-                  </div>
-                </Link>
+            <ul className="grid flex-1 divide-y divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0 xl:border-x xl:border-border">
+              {casestudies.map((item) => (
+                <li key={item.title}>
+                  <CaseStudyCard item={item} ctaLabel={ctaLabel} />
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div
-              aria-hidden="true"
-              className="hidden w-16 shrink-0 bg-[radial-gradient(var(--border)_1.25px,transparent_1.25px)] bg-size-[12px_12px] xl:block"
-            />
+            <div aria-hidden="true" className={dotColumn} />
           </div>
         )}
-      </Reveal>
+      </div>
     </section>
   );
+}
+
+const FEATURED_CONFIG = {
+  logo: '/footer/propertylogos/cxotechhub.svg',
+  image: '/trash/stripped-compressed-pink-themed-operations-command-center.webp',
+  link: '#',
 };
 
-export function Section_6() {
+const STUDY_CONFIGS = [
+  {
+    key: 'dataCenterAllianz',
+    logo: '/footer/propertylogos/datacenterallianz.svg',
+    image: '',
+    link: '#',
+  },
+  {
+    key: 'digitalTechnologi',
+    logo: '/footer/propertylogos/digitaltechnologi.svg',
+    image: '',
+    link: '#',
+  },
+];
+
+export async function Section_6() {
+  const t = await getTranslations('Section_6');
+
+  const featured = {
+    company: t('featured.company'),
+    logo: FEATURED_CONFIG.logo,
+    tags: t('featured.tags'),
+    title: t('featured.title'),
+    subtitle: t('featured.subtitle'),
+    image: FEATURED_CONFIG.image,
+    link: FEATURED_CONFIG.link,
+  };
+
+  const studies = STUDY_CONFIGS.map((study) => ({
+    company: t(`items.${study.key}.company`),
+    logo: study.logo,
+    tags: t(`items.${study.key}.tags`),
+    title: t(`items.${study.key}.title`),
+    subtitle: t(`items.${study.key}.subtitle`),
+    image: study.image,
+    link: study.link,
+  }));
+
   return (
     <Casestudy5
-      featuredCasestudy={{
-        logo: '/footer/propertylogos/cxotechhub.svg',
-        tags: 'Artificial Intelligence / Enterprise Solutions',
-        title: 'Workflow Automation for the Digital Age.',
-        subtitle: 'How to automate your workflow with AI.',
-        image: '/trash/stripped-compressed-pink-themed-operations-command-center.webp',
-        link: '#',
-      }}
-      casestudies={[
-        {
-          logo: '/footer/propertylogos/datacenterallianz.svg',
-          tags: 'Data Migration / Software Solutions',
-          title: 'Enhance data migration with AI.',
-          subtitle: 'A data migration platform toward a data-driven future.',
-          image: '',
-          link: '#',
-        },
-        {
-          logo: '/footer/propertylogos/digitaltechnologi.svg',
-          tags: 'Artificial Intelligence / Data Solutions',
-          title: 'Strategic AI for a future-proof business.',
-          subtitle: 'Mastering AI for more efficient operations.',
-          image: '',
-          link: '#',
-        },
-      ]}
+      eyebrow={t('eyebrow')}
+      title={t('title')}
+      description={t('description')}
+      ctaLabel={t('cta')}
+      featuredCasestudy={featured}
+      casestudies={studies}
     />
   );
 }
