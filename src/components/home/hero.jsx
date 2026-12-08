@@ -240,7 +240,7 @@ function HeroCopy({ onVideo = false }) {
         {COPY}
       </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link href="#contact" className="btn btn-primary">
+        <Link href="#contact">
           <Button size="xl" pill rightIcon={<IconArrowRight stroke="1.75" />} iconMotion="arrow">
             Book a call
           </Button>

@@ -11,8 +11,6 @@ import { Providers } from '../../src/features/theme/providers';
 import { LenisScroll } from '../../src/components/ui/LenisScroll';
 import { Header } from '../../src/components/layout/header/Header';
 import { Footer } from '../../src/components/layout/footer/Footer';
-// import { Header } from '../../src/components/layout/header/Header';
-// import { Footer } from '../../src/components/layout/footer/Footer';
 
 const supreme = localFont({
   src: [

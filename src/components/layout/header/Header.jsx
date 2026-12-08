@@ -1,16 +1,18 @@
 'use client';
+
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import Link from 'next/link';
+import { IconArrowRight } from '@tabler/icons-react';
+
 import ExpertisePanel from './panels/ExpertisePanel';
 import MethodologiesPanel from './panels/MethodologiesPanel';
 import VerticalsPanel from './panels/VerticalsPanel';
 import ImpactPanel from './panels/ImpactPanel';
-import { CompanyLogo } from '@/components/ui/CompanyLogo';
+import { CompanyLogo } from '../../ui/CompanyLogo';
 import { LanguageSwitcher } from '../../../features/i18n/language-switcher';
 import { ThemeToggle } from '../../../features/theme/theme-toggle';
-import Link from 'next/link';
-// import { LanguageSwitcher } from '@/features/localization/LanguageSwitcher';
-// import { ThemeToggle } from '@/features/theme/ThemeToggle';
+import { Button } from '../../ui/Button';
 
 const MENU_EASE = 'power2.inOut';
 const CONTENT_FADE_DELAY = 0.06;
@@ -19,7 +21,6 @@ const DEFAULT_TRANSITION_DIRECTION = 1;
 const NO_INDEX = null;
 const REDUCED_MOTION_FADE_DURATION = 0.16;
 
-// Desktop menu item: rounded hover pill using the primary-soft token from index.css
 const TRIGGER_CLASS =
   'relative block cursor-pointer rounded-md px-3 py-2 text-sm font-medium outline-none transition-[color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none';
 
@@ -1074,9 +1075,9 @@ const items = [
 
 const actions = (
   <>
-    <Link href="#" className="btn btn-primary">
-      Engage
-    </Link>
+    <Button size="xl" pill rightIcon={<IconArrowRight stroke="1.75" />} iconMotion="arrow">
+      Book a call
+    </Button>
 
     <LanguageSwitcher />
     <ThemeToggle />
