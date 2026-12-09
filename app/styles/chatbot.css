@@ -1,0 +1,73 @@
+/* Light-only scope for the chat widget. Import once from globals.css:
+   @import './chatbot.css';   (adjust the path to where you put this file) */
+
+@layer components {
+  .chat-light {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #14141a;
+    --card: #ffffff;
+    --card-foreground: #14141a;
+    --popover: #ffffff;
+    --popover-foreground: #14141a;
+    --primary: #c92d6a;
+    --primary-foreground: #ffffff;
+    --muted: #f4f4f6;
+    --muted-foreground: #62626e;
+    --accent: #fbe4ee;
+    --accent-foreground: #c92d6a;
+    --destructive: #e54b4f;
+    --border: #e7e7ee;
+    --input: #ebebf0;
+    --ring: #c92d6a;
+    --radius: 0.875rem;
+    --spacing: 0.25rem;
+    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  }
+
+  @keyframes chat-blob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(14px, -10px, 0) scale(1.12);
+    }
+  }
+  @keyframes chat-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes chat-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    80%,
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+
+  .chat-blob {
+    animation: chat-blob 7s ease-in-out infinite;
+  }
+  .chat-ping {
+    animation: chat-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .chat-shimmer {
+    background: linear-gradient(90deg, var(--muted) 25%, #ffffff 50%, var(--muted) 75%);
+    background-size: 200% 100%;
+    animation: chat-shimmer 1.2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-blob,
+    .chat-ping,
+    .chat-shimmer {
+      animation: none;
+    }
+  }
+}

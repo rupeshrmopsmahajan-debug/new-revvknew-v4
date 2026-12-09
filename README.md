@@ -154,3 +154,5 @@ font-size: clamp(30px, 4vw, 60px);
 .tag {
 @apply rounded-md border border-border bg-card px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase;
 }
+onWheel={(e) => e.stopPropagation()}
+onTouchMove={(e) => e.stopPropagation()}

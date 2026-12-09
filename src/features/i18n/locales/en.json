@@ -382,8 +382,8 @@
     }
   },
   "Hero": {
-    "videoSrc": "/home/hero.mp4",
-    "posterSrc": "/home/hero-banner.webp",
+    "videoSrc": "/home/hero/hero.mp4",
+    "posterSrc": "/home/hero/hero-banner.png",
     "headline": "Turn B2B intelligence into meaningful growth.",
     "copy": "We connect data, content and campaigns to help B2B brands reach the right buyers and build stronger relationships.",
     "primaryCta": "Let's talk",
@@ -412,21 +412,21 @@
     "lead": "Every engagement starts with understanding your audience and turns insight into focused marketing action.",
     "projects": {
       "saasPipeline": {
-        "image": "/home/cabri-caldwell-iv-n0ovjgcs-unsplash.webp",
+        "image": "/home/section_2/cabri-caldwell-iv-n0ovjgcs-unsplash.webp",
         "href": "#client-success-stories",
         "title": "SaaS Demand Generation",
         "description": "A targeted lead generation approach designed to connect growing SaaS brands with relevant business buyers.",
         "tags": ["B2B Lead Gen", "Demand Generation"]
       },
       "fintechExecutive": {
-        "image": "/home/austin-distel-mpn7xjkq-ns-unsplash.webp",
+        "image": "/home/section_2/austin-distel-mpn7xjkq-ns-unsplash.webp",
         "href": "#client-success-stories",
         "title": "FinTech Account Intelligence",
         "description": "A focused account-based approach that helps FinTech brands identify and engage relevant decision-makers.",
         "tags": ["Account Intelligence", "ABM"]
       },
       "healthcareWebinar": {
-        "image": "/home/carlos-gil-nujx4f9s-mo-unsplash.webp",
+        "image": "/home/section_2/carlos-gil-nujx4f9s-mo-unsplash.webp",
         "href": "#client-success-stories",
         "title": "Healthcare Content Campaigns",
         "description": "A content-led engagement program that connects healthcare brands with relevant industry audiences.",
@@ -443,19 +443,19 @@
     "ctaHref": "https://example.com",
     "images": {
       "main": {
-        "src": "/home/anthony-rosset-5r5554u-mho-unsplash.webp",
+        "src": "/home/section_3/pawel-czerwinski-6lqdfgob1iw-unsplash.webp",
         "alt": "Our team discussing B2B marketing strategy"
       },
       "one": {
-        "src": "/home/videodeck-co-ewbixs2xh5s-unsplash.webp",
+        "src": "/home/section_3/stripped-compressed-pink-themed-corporate-training-seminar.webp",
         "alt": "Marketing intelligence and campaign performance dashboard"
       },
       "two": {
-        "src": "/home/videodeck-co-4s-0zzkmmga-unsplash.webp",
+        "src": "/home/section_3/stripped_compressed_Vibrant Pink Collaborative Tech Office.png",
         "alt": "A marketing team planning content and campaign messaging"
       },
       "banner": {
-        "src": "/home/15-demand-generation-statistics.webp",
+        "src": "/home/section_3/15-demand-generation-statistics.webp",
         "alt": "B2B demand generation insights and statistics",
         "width": 1200,
         "height": 630
@@ -618,7 +618,7 @@
     "featured": {
       "company": "CXO Tech Hub",
       "logo": "/footer/propertylogos/cxotechhub.svg",
-      "image": "/trash/stripped-compressed-pink-themed-operations-command-center.webp",
+      "image": "/home/section_6/anthony-rosset-5r5554u-mho-unsplash.webp",
       "link": "https://example.com",
       "tags": "Technology / Business Leadership",
       "title": "Technology insights for modern leaders.",
@@ -666,20 +666,20 @@
     "avatars": {
       "jd": {
         "fallback": "JD",
-        "src": "https://cdn.21st.dev/assets/mirror/35/35e88d6df4352adfe86dbd6d4e74293990ddd3badd8b317aa098176c64df65bd.jpg"
+        "src": "/home/section_8/avatar-1.jpg"
       },
       "sl": {
         "fallback": "SL",
-        "src": "https://cdn.21st.dev/assets/mirror/6d/6d76c261198390e80a6448b6dd6bf68179bda789fe2ec98ae29a8127b011334d.jpg"
+        "src": "/home/section_8/avatar-2.jpg/"
       },
       "mv": {
         "fallback": "MV",
-        "src": "https://cdn.21st.dev/assets/mirror/3b/3b8932f3a4d8063b129c8e624a531db16ea71cdcde0555425419aef2da5615d7.jpg"
+        "src": "/home/section_8/avatar-3.jpg"
       }
     },
     "cards": {
       "designFundamentals": {
-        "image": "https://cdn.21st.dev/assets/mirror/83/839c9582581e0c20b8fbd2ad66e9c87c31206f709d28534d411674d10c913757.jpg",
+        "image": "/home/section_8/stripped-compressed-pink-themed-corporate-training-seminar.webp",
         "invert": true,
         "ctaLink": "#",
         "tag": "B2B Marketing",
@@ -689,7 +689,7 @@
         "ctaText": "Explore insights"
       },
       "advancedMotion": {
-        "image": "https://cdn.21st.dev/assets/mirror/18/18129f9729d7e9fd5393c61d23efb785da4320478b3a878a3e6dd084d86a229d.jpg",
+        "image": "/home/section_8/stripped-compressed-vibrant-pink-collaborative-tech-office.webp",
         "invert": true,
         "ctaLink": "#",
         "tag": "AI & Marketing",
@@ -708,7 +708,7 @@
       "alpineLodge": {
         "id": "01",
         "href": "/destinations/alpine-lodge",
-        "src": "/trash/ramon-salinero-vee00hx5d0q-unsplash.webp",
+        "src": "/home/section_9/stripped-compressed-magenta-workshop-carpenter-at-work.webp",
         "title": "CXO Tech Hub",
         "location": "Technology & Leadership",
         "description": "A platform exploring enterprise technology, business leadership, digital transformation and the ideas shaping modern organizations.",
@@ -731,7 +731,7 @@
       "desertOasis": {
         "id": "02",
         "href": "/destinations/desert-oasis",
-        "src": "/trash/istockphoto-2230239866-1024x1024.webp",
+        "src": "/home/section_9/stripped-compressed-pink-themed-corporate-conference-room.webp",
         "title": "Data Center Allianz",
         "location": "Digital Infrastructure",
         "description": "A focused destination for data center developments, cloud infrastructure, enterprise technology and the evolving digital ecosystem.",
@@ -754,7 +754,7 @@
       "coastalVilla": {
         "id": "03",
         "href": "/destinations/coastal-villa",
-        "src": "/trash/mario-gogh-vblhicvh-li-unsplash.webp",
+        "src": "/home/section_9/stripped_compressed_Modern Magenta Café Interior.png",
         "title": "Digital Technologi",
         "location": "Digital Innovation",
         "description": "A platform covering emerging technologies, digital transformation, business innovation and developments across the technology landscape.",
@@ -777,7 +777,7 @@
       "urbanLoft": {
         "id": "04",
         "href": "/destinations/urban-loft",
-        "src": "/trash/donn-strain-pdj67zgjnsi-unsplash.webp",
+        "src": "/home/section_9/the-blu-group-advertising-marketing-billboards-big-city-1160x662.jpg",
         "title": "MarTech Avenue",
         "location": "Marketing Technology",
         "description": "A resource for marketing technology, automation, analytics and the tools transforming modern marketing teams and customer experiences.",
@@ -898,30 +898,35 @@
       "items": [
         {
           "question": "What does Revknew Media do?",
-          "answer": "Revknew Media works across B2B marketing, demand generation, account intelligence and media. We bring together audience insights, content strategy and campaign execution to help brands reach relevant business audiences and build stronger market visibility."
+          "answer": "Revknew Media works across B2B marketing, demand generation, account intelligence and media. We bring together audience insights, content strategy and campaign execution to help brands reach relevant business audiences and build stronger market visibility.",
+          "img": "/home/section_10/image-1.jpg"
         },
         {
           "question": "Which industries do you work with?",
-          "answer": "Our focus includes technology, SaaS, FinTech, data centers, healthcare and other B2B sectors. We shape our approach around each market, its audience, buying journey and communication needs."
+          "answer": "Our focus includes technology, SaaS, FinTech, data centers, healthcare and other B2B sectors. We shape our approach around each market, its audience, buying journey and communication needs.",
+          "img": "/home/section_10/image-2.jpg"
         },
         {
           "question": "What is demand generation?",
-          "answer": "Demand generation is the process of building awareness, interest and engagement among potential buyers. It combines content, campaigns, audience research and ongoing communication to support a stronger and more informed buying journey."
+          "answer": "Demand generation is the process of building awareness, interest and engagement among potential buyers. It combines content, campaigns, audience research and ongoing communication to support a stronger and more informed buying journey.",
+          "img": "/home/section_10/image-3.jpg"
         },
         {
           "question": "How do you approach account intelligence?",
-          "answer": "Account intelligence brings together company information, audience profiles and relevant engagement signals. It helps marketing and sales teams understand target accounts, recognize potential interest and prioritize more relevant conversations."
+          "answer": "Account intelligence brings together company information, audience profiles and relevant engagement signals. It helps marketing and sales teams understand target accounts, recognize potential interest and prioritize more relevant conversations.",
+          "img": "/home/section_10/image-4.jpg"
         },
         {
           "question": "How do you measure campaign performance?",
-          "answer": "Campaign performance can be understood through audience reach, engagement, lead quality, conversions and pipeline contribution. We focus on the indicators that align with campaign objectives and provide useful direction for future optimization."
+          "answer": "Campaign performance can be understood through audience reach, engagement, lead quality, conversions and pipeline contribution. We focus on the indicators that align with campaign objectives and provide useful direction for future optimization.",
+          "img": "/home/section_10/image-5.jpg"
         }
       ]
     }
   },
   "CtaBanner": {
-    "desktopImage": "/home/cta-banner-desktop.png",
-    "mobileImage": "/home/cta-banner-mobile.png",
+    "desktopImage": "/home/cta/cta-banner-desktop.png",
+    "mobileImage": "/home/cta/cta-banner-mobile.png",
     "title": "Ready to create a stronger B2B growth strategy?",
     "text": "Tell us about your marketing goals and we’ll explore how data, content and campaigns can move your brand forward.",
     "ctaLabel": "Let's connect",
@@ -929,15 +934,15 @@
     "avatarsAriaLabel": "Team avatars",
     "avatars": [
       {
-        "src": "/home/profile-1.jfif",
+        "src": "/home/cta/avatar-1.jpg",
         "alt": "Team avatar 1"
       },
       {
-        "src": "/home/profile-2.jfif",
+        "src": "/home/cta/avatar-2.jpg",
         "alt": "Team avatar 2"
       },
       {
-        "src": "/home/profile-3.jfif",
+        "src": "/home/cta/avatar-3.jpg",
         "alt": "Team avatar 3"
       }
     ],
