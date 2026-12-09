@@ -4,7 +4,7 @@
   "private": true,
   "description": "Revvknew portfolio website.",
   "scripts": {
-    "dev": "rimraf .next && next dev --port 6848",
+    "dev": "rm -rf .next && next dev --port 6848",
     "build": "next build",
     "start": "next start --port 6848",
     "lint": "eslint .",
@@ -25,6 +25,7 @@
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-snowfall": "^2.4.0",
     "react-wrap-balancer": "^1.1.1",
     "tailwind-merge": "^3.7.3"
   },

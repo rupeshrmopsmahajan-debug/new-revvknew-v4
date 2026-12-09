@@ -50,50 +50,31 @@ export async function CtaBanner({ title, text, cta, stat, image }) {
           className="relative isolate min-h-96 overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-md sm:min-h-104"
         >
           {/* 1. Base gradient anchored to --primary */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-40 bg-linear-to-r from-[color-mix(in_oklab,var(--primary),black_24%)] via-primary to-primary"
-          />
+         
 
           {/* 2. Right/bottom editorial photo with directional mask */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 -z-30 h-56 mask-[linear-gradient(to_top,black_55%,transparent)] sm:h-64 md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[62%] md:mask-[linear-gradient(to_right,transparent,black_42%)]"
+            className="absolute inset-x-0 bottom-0 -z-30 h-56  "
           >
-            <Image
+            {/* <Image
               src={resolvedImage}
               alt=""
               fill
               sizes="(min-width: 768px) 62vw, 100vw"
               className="object-cover object-right contrast-[1.06] saturate-[1.12]"
-            />
+            /> */}
+            <Image
+  src={resolvedImage}
+  alt=""
+  fill
+  priority
+  sizes="100vw"
+  className="object-cover object-center"
+/>
           </div>
 
-          {/* 3. Legibility scrim behind copy on desktop */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 hidden bg-linear-to-r from-primary via-primary/75 to-transparent md:block md:mask-[linear-gradient(to_right,black_45%,transparent_72%)]"
-          />
-
-          {/* Ambient highlights + subtle grain */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -left-24 -z-10 size-80 rounded-full bg-primary-foreground/15 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 bg-linear-to-l from-[color-mix(in_oklab,var(--primary),black_20%)]/40 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16] mix-blend-overlay"
-            style={{ backgroundImage: NOISE }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-primary-foreground/15 ring-inset"
-          />
-
+     
           {/* Content */}
           <div className="relative flex min-h-96 flex-col justify-center px-6 pt-8 pb-56 sm:min-h-104 sm:px-8 sm:pt-10 sm:pb-64 md:py-10 md:pr-8 md:pl-10 lg:p-12">
             <div className="max-w-xl md:max-w-[54%] lg:max-w-[52%]">

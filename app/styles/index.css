@@ -25,6 +25,11 @@
   --border: #e7e7ee;
   --input: #ebebeb;
   --ring: #000000;
+  --chart-1: #4ac885;
+  --chart-2: #c92d6a;
+  --chart-3: #fd822b;
+  --chart-4: #a146fb;
+  --chart-5: #747474;
   --sidebar: #f5f8fb;
   --sidebar-foreground: #000000;
   --sidebar-primary: #000000;
@@ -33,8 +38,7 @@
   --sidebar-accent-foreground: #000000;
   --sidebar-border: #ebebeb;
   --sidebar-ring: #000000;
-  --font-sans: 'Supreme', ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.5rem;
+  --radius: 1.4rem;
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;
@@ -86,8 +90,7 @@
   --sidebar-accent-foreground: #ff5ce1;
   --sidebar-border: #33353a;
   --sidebar-ring: #ff5ce1;
-  --font-sans: 'Supreme', ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.5rem;
+  --radius: 1.4rem;
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 3px;
@@ -124,6 +127,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -154,7 +162,6 @@
   * {
     @apply border-border outline-ring/50;
   }
-
   body {
     @apply bg-background text-foreground;
   }
@@ -167,35 +174,5 @@
 
   .section-padding {
     @apply py-8 sm:py-12 lg:py-18;
-  }
-
-  /* ---------- Shared typography (use in every section) ---------- */
-  .section-head {
-    @apply mb-10 lg:mb-14;
-  }
-
-  .section-eyebrow {
-    @apply mb-4 text-xs font-medium tracking-[0.14em] text-primary uppercase;
-  }
-
-  .section-title {
-    @apply max-w-[26ch] leading-[1.02] font-medium tracking-tight text-balance text-foreground;
-    font-size: clamp(30px, 4vw, 60px);
-  }
-
-  .section-lead {
-    @apply mt-4 max-w-[50ch] text-base leading-relaxed text-muted-foreground md:text-lg;
-  }
-
-  .card-title {
-    @apply text-xl leading-snug font-medium tracking-tight text-foreground;
-  }
-
-  .card-text {
-    @apply leading-relaxed text-muted-foreground;
-  }
-
-  .tag {
-    @apply rounded-md border border-border bg-card px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase;
   }
 }

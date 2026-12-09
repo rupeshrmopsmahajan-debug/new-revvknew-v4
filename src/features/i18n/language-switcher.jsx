@@ -75,7 +75,7 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         disabled={isPending}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-sm font-medium text-foreground transition-colors duration-200 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-2.5 text-sm font-medium text-foreground transition-colors duration-200 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <IconLanguage className="size-4" aria-hidden="true" />
         <span className="text-xs tracking-wider uppercase">{locale}</span>
@@ -91,7 +91,7 @@ export function LanguageSwitcher() {
         role="menu"
         aria-label="Language"
         data-open={open}
-        className="absolute right-0 z-50 mt-2 max-h-[min(20rem,70vh)] w-34 max-w-[calc(100vw-2rem)] origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg transition-all duration-150 ease-out data-[open=false]:pointer-events-none data-[open=false]:invisible data-[open=false]:scale-95 data-[open=false]:opacity-0 data-[open=true]:scale-100 data-[open=true]:opacity-100"
+        className="absolute right-0 z-50 mt-2 max-h-[min(20rem,70vh)] w-34 max-w-[calc(100vw-2rem)] origin-top-right overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-lg transition-all duration-150 ease-out data-[open=false]:pointer-events-none data-[open=false]:invisible data-[open=false]:scale-95 data-[open=false]:opacity-0 data-[open=true]:scale-100 data-[open=true]:opacity-100"
       >
         {routing.locales.map((l) => {
           const active = l === locale;

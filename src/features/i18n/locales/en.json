@@ -589,12 +589,12 @@
       "dataCenterAllianz": {
         "company": "Data Center Allianz",
         "tags": "Data Migration / Software Solutions",
-        "title": "Enhance data migration with AI.",
-        "subtitle": "A data migration platform toward a data-driven future."
+        "title": "Strategic AI for a future-prooh business.",
+        "subtitle": "Mastering AI for more efficient operations."
       },
       "digitalTechnologi": {
         "company": "Digital Technologi",
-        "tags": "Artificial Intelligence / Data Solutions",
+        "tags": "Artificial Intellifence / Data Solutions",
         "title": "Strategic AI for a future-proof business.",
         "subtitle": "Mastering AI for more efficient operations."
       }
@@ -732,7 +732,7 @@
     }
   },
   "CtaBanner": {
-    "image": "/home/cta-2.png",
+    "image": "/home/cta-3.png",
     "title": "Ready to fill your calendar with qualified conversations?",
     "text": "Tell us about your pipeline goals and we’ll map the fastest route from first list to booked meeting.",
     "ctaLabel": "Connect Now",
