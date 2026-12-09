@@ -12,6 +12,8 @@
 
 export const START = 'initial';
 
+export const TALK_TO_PERSON = 'Talk to a person';
+
 const MENU = '← Back to main menu';
 const PREV = '← Previous question';
 
@@ -37,7 +39,7 @@ export const HOME = {
   title: 'How can we help?',
   cta: {
     title: 'Ask a question',
-    hint: 'We typically reply in a few minutes',
+    hint: 'AI Agent and team can help',
   },
   topicsTitle: 'Popular topics',
   topics: [
@@ -52,7 +54,7 @@ export const FLOWS = {
   initial: {
     text1: '👋 Looking to improve your B2B pipeline?',
     text2:
-      'We help teams with:\n• Targeted lead generation\n• Intent-driven outreach\n• ABM & campaign execution\n\nHow can I assist you today?',
+      'We help teams with:\n• Targeted lead generation\n• Intent-driven outreach\n• ABM & campaign execution\n\nPick an option below, or just type your question.',
     answers: ['Book a Meeting', 'Talk to an Expert', 'Explore Solutions', 'Customer Support'],
     next: {
       'Book a Meeting': 'book_region',
@@ -180,6 +182,16 @@ export const FLOWS = {
     input: 'text',
     field: 'message',
     inputPlaceholder: 'Tell us what happened…',
+    next: 'collect_email_rep',
+  },
+
+  // Human hand-off (from "Talk to a person"): name → email → thank you.
+  handoff_name: {
+    text1: "Let's get you to the right person.",
+    text2: "What's your name?",
+    input: 'text',
+    field: 'name',
+    inputPlaceholder: 'Your full name',
     next: 'collect_email_rep',
   },
 

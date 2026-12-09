@@ -11,9 +11,9 @@ import { Providers } from '@/features/theme/providers';
 import { LenisScroll } from '@/components/ui/LenisScroll';
 import { Header } from '@/components/layout/header/Header';
 import { Footer } from '@/components/layout/footer/Footer';
+import { Intercom } from '../../src/features/intercom/Intercom';
 
 // import { ChristmasSnow } from '@/components/home/ChristmasSnow';
-// import { ChatWidgetv3 } from '../../src/features/chatbotv3/ChatWidget';
 
 const supreme = localFont({
   src: [
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }) {
             </main>
             <Footer />
 
-            {/* <ChatWidgetv3 /> */}
+            <Intercom calendlyUrl="https://calendly.com/your-team/intro" />
           </Providers>
         </NextIntlClientProvider>
       </body>

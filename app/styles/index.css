@@ -3,7 +3,6 @@
 @import './hero.css';
 @import './button.css';
 @import './stats.css';
-@import './chatbot.css';
 
 @custom-variant dark (&:is(.dark *));
 

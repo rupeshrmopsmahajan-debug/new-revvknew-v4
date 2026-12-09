@@ -1,76 +1,128 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { IconSparkles } from '@tabler/icons-react';
+import { motion } from 'motion/react';
+import { IconUserCircle } from '@tabler/icons-react';
+import { Avatar } from './Avatar';
+import { CalendlyEmbed } from './CalendlyEmbed';
+import { TALK_TO_PERSON } from './chat-flow';
 
-function CalendlyEmbed({ url, onBooked }) {
-  const allowedOrigin = useMemo(() => {
-    try {
-      return new URL(url).origin;
-    } catch {
-      return null;
-    }
-  }, [url]);
+const FACES = ['😞', '😕', '😐', '🙂', '😍'];
 
-  useEffect(() => {
-    if (!url || !allowedOrigin) return undefined;
+const pop = {
+  initial: { opacity: 0, y: 8, scale: 0.98 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+};
 
-    const handleMessage = (event) => {
-      if (event.origin !== allowedOrigin) return;
-      const data =
-        typeof event.data === 'string'
-          ? (() => {
-              try {
-                return JSON.parse(event.data);
-              } catch {
-                return null;
-              }
-            })()
-          : event.data;
-
-      if (data?.event === 'calendly.event_scheduled') onBooked?.();
-    };
-
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, [allowedOrigin, onBooked, url]);
-
-  if (!url) {
-    return (
-      <div className="mt-3 rounded-xl border border-dashed border-[#e7e7ee] bg-[#fafafd] p-4 text-sm text-[#62626e]">
-        Add your Calendly URL to the{' '}
-        <code className="rounded bg-[#f0f0f4] px-1 py-0.5">ChatWidget</code> component to enable
-        meeting bookings.
-      </div>
-    );
-  }
-
+export function TypingIndicator({ agent = 'fin' }) {
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-[#e7e7ee] bg-white">
-      <iframe
-        title="Schedule a meeting"
-        src={url}
-        className="h-[520px] w-full border-0"
-        loading="lazy"
-        allow="camera; microphone; fullscreen; display-capture"
-      />
+    <div className="flex items-start gap-2.5">
+      <Avatar agent={agent} size={32} className="mt-0.5" />
+      <div
+        className="flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-[#f4f4f6] px-4 py-3"
+        role="status"
+        aria-label="Assistant is typing"
+      >
+        {[0, 150, 300].map((delay) => (
+          <span
+            key={delay}
+            style={{ animationDelay: `${delay}ms` }}
+            className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#92929d]"
+          />
+        ))}
+      </div>
     </div>
   );
 }
 
-function TypingIndicator() {
+function QuickReplies({ answers, onChoose, disabled }) {
+  if (!answers?.length) return null;
   return (
-    <div
-      className="flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-[#f4f4f6] px-4 py-3"
-      aria-label="Assistant is typing"
-    >
-      {['delay-0', 'delay-100', 'delay-200'].map((delay) => (
-        <span
-          key={delay}
-          className={`h-1.5 w-1.5 animate-bounce rounded-full bg-[#92929d] ${delay}`}
-        />
+    <div className="mt-3 flex flex-wrap gap-2">
+      {answers.map((answer) => (
+        <button
+          key={answer}
+          type="button"
+          onClick={() => onChoose(answer)}
+          disabled={disabled}
+          className="rounded-full border border-[#c92d6a]/35 bg-white px-3.5 py-2 text-left text-xs font-medium text-[#c92d6a] transition hover:border-[#c92d6a] hover:bg-[#fff7fa] focus-visible:ring-2 focus-visible:ring-[#c92d6a]/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {answer}
+        </button>
       ))}
+    </div>
+  );
+}
+
+function Feedback({ message, isCurrent, onFeedback, onChoose, busy }) {
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#62626e]">
+      {!message.feedback ? null : message.helpful ? (
+        <span>{message.helpful === 'up' ? 'Thanks for the feedback 👍' : 'Thanks, sorry that missed the mark.'}</span>
+      ) : (
+        <>
+          <span>Was this helpful?</span>
+          {[
+            ['up', '👍', 'Yes, this was helpful'],
+            ['down', '👎', 'No, this was not helpful'],
+          ].map(([value, emoji, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-label={label}
+              disabled={busy}
+              onClick={() => onFeedback(message.id, value)}
+              className="grid h-7 w-7 place-items-center rounded-full border border-[#e7e7ee] bg-white text-sm transition-colors hover:border-[#c92d6a]/40 hover:bg-[#fff7fa] focus-visible:ring-2 focus-visible:ring-[#c92d6a]/40 focus-visible:outline-none disabled:opacity-50"
+            >
+              {emoji}
+            </button>
+          ))}
+        </>
+      )}
+      {isCurrent && message.canEscalate && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => onChoose(TALK_TO_PERSON)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#e7e7ee] bg-white px-3 py-1.5 font-medium text-[#292932] transition hover:border-[#c92d6a]/40 hover:text-[#c92d6a] focus-visible:ring-2 focus-visible:ring-[#c92d6a]/40 focus-visible:outline-none disabled:opacity-50"
+        >
+          <IconUserCircle size={14} />
+          Talk to a person
+        </button>
+      )}
+    </div>
+  );
+}
+
+function CsatCard({ message, onRate }) {
+  const rated = message.rating != null;
+  return (
+    <div className="mt-3 rounded-2xl border border-[#e7e7ee] bg-white p-3.5 shadow-sm">
+      <p className="text-xs font-semibold tracking-wider text-[#62626e] uppercase">Rate this conversation</p>
+      {rated ? (
+        <p className="mt-2 text-sm text-[#292932]">
+          <span className="mr-1.5 text-lg">{FACES[message.rating - 1]}</span>
+          You rated this {message.rating} out of 5. Thank you!
+        </p>
+      ) : (
+        <div className="mt-2 flex justify-between gap-1" role="radiogroup" aria-label="Rate from 1 to 5">
+          {FACES.map((face, index) => (
+            <button
+              key={face}
+              type="button"
+              role="radio"
+              aria-checked="false"
+              aria-label={`${index + 1} out of 5`}
+              onClick={() => onRate(message.id, index + 1)}
+              className="grid h-10 w-10 place-items-center rounded-full text-2xl transition-colors hover:bg-[#fbe4ee] focus-visible:ring-2 focus-visible:ring-[#c92d6a]/40 focus-visible:outline-none"
+            >
+              {face}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -78,13 +130,18 @@ function TypingIndicator() {
 export function ChatMessages({
   messages,
   typing,
+  streaming,
+  agent,
   nodeKey,
   calendlyUrl,
   onChoose,
   onRestart,
   onBooked,
+  onFeedback,
+  onRate,
 }) {
   const bottomRef = useRef(null);
+  const busy = typing || streaming;
   const currentAssistantId = [...messages]
     .reverse()
     .find((message) => message.role === 'assistant')?.id;
@@ -94,45 +151,57 @@ export function ChatMessages({
   }, [messages, typing]);
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white px-4 py-5">
+    <div
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white px-4 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      aria-live="polite"
+    >
       <div className="flex flex-col gap-4">
         {messages.map((message) => {
           if (message.role === 'user') {
             return (
-              <div key={message.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#c92d6a] px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-white shadow-sm">
-                  {message.text}
-                </div>
-              </div>
+              <motion.div key={message.id} {...pop} className="flex flex-col items-end">
+                {message.text && (
+                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#c92d6a] px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-white shadow-sm">
+                    {message.text}
+                  </div>
+                )}
+              </motion.div>
             );
           }
 
           const isCurrent = message.id === currentAssistantId && message.key === nodeKey;
+          const settled = !message.streaming;
 
           return (
-            <div key={message.id} className="flex items-start gap-2.5">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#fbe4ee] text-[#c92d6a]">
-                <IconSparkles size={15} />
-              </span>
+            <motion.div key={message.id} {...pop} className="flex items-start gap-2.5">
+              <Avatar agent={message.agent} size={32} className="mt-0.5" />
               <div className="max-w-[88%] min-w-0">
-                <div className="rounded-2xl rounded-tl-md bg-[#f4f4f6] px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-[#292932]">
-                  {message.text}
-                </div>
-
-                {isCurrent && message.answers?.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {message.answers.map((answer) => (
-                      <button
-                        key={answer}
-                        type="button"
-                        onClick={() => onChoose(answer)}
-                        disabled={typing}
-                        className="rounded-full border border-[#c92d6a]/35 bg-white px-3.5 py-2 text-left text-xs font-medium text-[#c92d6a] transition hover:border-[#c92d6a] hover:bg-[#fff7fa] focus-visible:ring-2 focus-visible:ring-[#c92d6a]/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {answer}
-                      </button>
-                    ))}
+                {message.text !== '' && (
+                  <div className="rounded-2xl rounded-tl-md bg-[#f4f4f6] px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-[#292932]">
+                    {message.text}
+                    {message.streaming && (
+                      <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-[#c92d6a] align-middle" />
+                    )}
                   </div>
+                )}
+
+
+                {settled && (message.feedback || (isCurrent && message.canEscalate)) && (
+                  <Feedback
+                    message={message}
+                    isCurrent={isCurrent}
+                    onFeedback={onFeedback}
+                    onChoose={onChoose}
+                    busy={busy}
+                  />
+                )}
+
+                {message.kind === 'csat' && <CsatCard message={message} onRate={onRate} />}
+
+                {isCurrent && settled && (
+                  <QuickReplies answers={message.answers} onChoose={onChoose} disabled={busy} />
                 )}
 
                 {isCurrent && message.links?.length > 0 && (
@@ -166,18 +235,11 @@ export function ChatMessages({
                   </button>
                 )}
               </div>
-            </div>
+            </motion.div>
           );
         })}
 
-        {typing && (
-          <div className="flex items-start gap-2.5">
-            <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#fbe4ee] text-[#c92d6a]">
-              <IconSparkles size={15} />
-            </span>
-            <TypingIndicator />
-          </div>
-        )}
+        {typing && <TypingIndicator agent={agent} />}
         <div ref={bottomRef} />
       </div>
     </div>
