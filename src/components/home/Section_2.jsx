@@ -6,26 +6,7 @@ import { getTranslations } from 'next-intl/server';
 const FILLET =
   'pointer-events-none absolute size-(--fillet) bg-[radial-gradient(circle_at_top_left,transparent_calc(var(--fillet)-0.5px),var(--background)_var(--fillet))]';
 
-const PROJECTS = [
-  {
-    key: 'saasPipeline',
-    image: '/home/cabri-caldwell-iv-n0ovjgcs-unsplash.webp',
-    tagKeys: ['bantLeadGen', 'sqlGeneration'],
-    href: '#client-success-stories',
-  },
-  {
-    key: 'fintechExecutive',
-    image: '/home/austin-distel-mpn7xjkq-ns-unsplash.webp',
-    tagKeys: ['executiveAppointments', 'abm'],
-    href: '#client-success-stories',
-  },
-  {
-    key: 'healthcareWebinar',
-    image: '/home/carlos-gil-nujx4f9s-mo-unsplash.webp',
-    tagKeys: ['webinarAcceleration', 'emailMarketing'],
-    href: '#client-success-stories',
-  },
-];
+const PROJECT_KEYS = ['saasPipeline', 'fintechExecutive', 'healthcareWebinar'];
 
 function ProjectCard({ title, description, image, tags, href }) {
   return (
@@ -80,6 +61,19 @@ function ProjectCard({ title, description, image, tags, href }) {
 export async function Section_2() {
   const t = await getTranslations('Section_2');
 
+  const projects = PROJECT_KEYS.map((key) => {
+    const rawTags = t.raw(`projects.${key}.tags`);
+    const tags = Array.isArray(rawTags) ? rawTags : Object.values(rawTags ?? {});
+    return {
+      key,
+      title: t(`projects.${key}.title`),
+      description: t(`projects.${key}.description`),
+      image: t(`projects.${key}.image`),
+      href: t.raw(`projects.${key}.href`) ?? '#client-success-stories',
+      tags,
+    };
+  });
+
   return (
     <section id="work" aria-labelledby="work-title" className="content-container section-padding">
       <header className="section-head">
@@ -90,13 +84,13 @@ export async function Section_2() {
       </header>
 
       <ul className="grid gap-x-5 gap-y-12 md:grid-cols-3 lg:gap-x-8">
-        {PROJECTS.map((project) => (
+        {projects.map((project) => (
           <li key={project.key}>
             <ProjectCard
-              title={t(`projects.${project.key}.title`)}
-              description={t(`projects.${project.key}.description`)}
+              title={project.title}
+              description={project.description}
               image={project.image}
-              tags={project.tagKeys.map((tagKey) => t(`projects.${project.key}.tags.${tagKey}`))}
+              tags={project.tags}
               href={project.href}
             />
           </li>

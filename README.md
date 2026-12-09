@@ -125,44 +125,32 @@ root/
 ├── jsconfig.json # "@/_": ["./src/_"] → no more ../../
 └── next.config.mjs
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* ---------- Shared typography (use in every section) ---------- */
-  .section-head {
-    @apply mb-10 lg:mb-14;
-  }
+.section-head {
+@apply mb-10 lg:mb-14;
+}
 
-  .section-eyebrow {
-    @apply mb-4 text-xs font-medium tracking-[0.14em] text-primary uppercase;
-  }
+.section-eyebrow {
+@apply mb-4 text-xs font-medium tracking-[0.14em] text-primary uppercase;
+}
 
-  .section-title {
-    @apply max-w-[26ch] leading-[1.02] font-medium tracking-tight text-balance text-foreground;
-    font-size: clamp(30px, 4vw, 60px);
-  }
+.section-title {
+@apply max-w-[26ch] leading-[1.02] font-medium tracking-tight text-balance text-foreground;
+font-size: clamp(30px, 4vw, 60px);
+}
 
-  .section-lead {
-    @apply mt-4 max-w-[50ch] text-base leading-relaxed text-muted-foreground md:text-lg;
-  }
+.section-lead {
+@apply mt-4 max-w-[50ch] text-base leading-relaxed text-muted-foreground md:text-lg;
+}
 
-  .card-title {
-    @apply text-xl leading-snug font-medium tracking-tight text-foreground;
-  }
+.card-title {
+@apply text-xl leading-snug font-medium tracking-tight text-foreground;
+}
 
-  .card-text {
-    @apply leading-relaxed text-muted-foreground;
-  }
+.card-text {
+@apply leading-relaxed text-muted-foreground;
+}
 
-  .tag {
-    @apply rounded-md border border-border bg-card px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase;
-  }
+.tag {
+@apply rounded-md border border-border bg-card px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase;
+}

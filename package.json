@@ -4,7 +4,7 @@
   "private": true,
   "description": "Revvknew portfolio website.",
   "scripts": {
-    "dev": "rm -rf .next && next dev --port 6848",
+    "dev": "rimraf .next && next dev --port 6848",
     "build": "next build",
     "start": "next start --port 6848",
     "lint": "eslint .",

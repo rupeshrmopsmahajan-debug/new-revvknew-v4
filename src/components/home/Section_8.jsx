@@ -1,117 +1,173 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 import { cn } from '../../lib/cn';
 import { Reveal } from '../ui/Reveal';
 import { Button } from '../ui/Button';
 import { IconExternalLink } from '@tabler/icons-react';
+
+const AVATAR_KEYS = ['jd', 'sl', 'mv'];
+const CARD_KEYS = ['designFundamentals', 'advancedMotion'];
+
 function CourseCard({ card }) {
+  const hasImage = Boolean(card.image);
+  const [imageLoaded, setImageLoaded] = useState(!hasImage);
+  const [revealed, setRevealed] = useState(!hasImage);
+  const isExternal = /^https?:\/\//.test(card.cta?.link ?? '');
+
+  // scrim + content only play once the image is loaded AND the aperture has started
+  const ready = imageLoaded && revealed;
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setImageLoaded(!hasImage);
+    setRevealed(!hasImage);
+  }, [hasImage, card.image]);
+
+  const handleImageReady = useCallback(() => setImageLoaded(true), []);
+  const handleReveal = useCallback(() => setRevealed(true), []);
+
   return (
-    <article className="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-lg md:aspect-16/10">
-      {card.image && (
-        <Reveal effect="aperture" className="absolute inset-0 -z-10">
-          <Image
-            src={card.image}
-            alt={card.imageAlt ?? ''}
-            fill
-            sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-1200 ease-[cubic-bezier(0.2,0.7,0.1,1)] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-          {card.invert && (
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-black/10"
+    <article className="group relative isolate flex min-h-88 w-full min-w-0 flex-col overflow-hidden rounded-xl sm:min-h-96 md:aspect-16/10">
+      {hasImage && (
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <Reveal effect="aperture" onReveal={handleReveal} className="relative h-full w-full">
+            <Image
+              src={card.image}
+              alt={card.imageAlt ?? ''}
+              fill
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+              onLoad={handleImageReady}
+              onError={handleImageReady}
+              className="object-cover object-center transition-transform duration-1000 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
-          )}
-        </Reveal>
+          </Reveal>
+
+          {/* Dark scrim: starts fully transparent, fades in AFTER the image opens */}
+          <div
+            aria-hidden="true"
+            className={cn(
+              'absolute inset-0 transition-opacity delay-500 duration-700 ease-out',
+              'motion-reduce:transition-none motion-reduce:delay-0',
+              ready ? 'opacity-100' : 'opacity-0',
+              card.invert
+                ? 'bg-linear-to-t from-black/90 via-black/55 to-black/15'
+                : 'bg-linear-to-t from-black/80 via-black/35 to-transparent',
+            )}
+          />
+        </div>
       )}
 
-      <div className="mt-auto flex flex-col items-start gap-4 p-6 sm:p-8">
+      {/* Content: appears last, after the scrim has started darkening */}
+      <div
+        className={cn(
+          'relative z-10 mt-auto flex min-w-0 flex-col items-start gap-4 p-6 sm:p-8',
+          'transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none motion-reduce:delay-0',
+          hasImage && 'delay-850',
+          ready ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+        )}
+      >
+        {/* ...tag, title, subtitle, Button unchanged... */}
+        {/* <div
+        className={cn(
+          'relative z-10 mt-auto flex min-w-0 flex-col items-start gap-4 p-6 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none sm:p-8',
+          imageLoaded ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+        )}
+      > */}
         {card.tag && (
-          <p
-            className={cn(
-              'tag',
-              card.invert && 'border-white/20 bg-white/10 text-white backdrop-blur-sm',
-            )}
-          >
-            {card.tag}
-          </p>
+          <p className="tag border-white/25 bg-black/50 text-white backdrop-blur-xs">{card.tag}</p>
         )}
 
-        <div>
-          <h3 className={cn('card-title sm:text-2xl md:text-3xl', card.invert && 'text-white')}>
+        <div className="max-w-xl min-w-0">
+          <h3 className="card-title text-xl wrap-break-word text-white sm:text-2xl md:text-3xl">
             {card.title}
           </h3>
           {card.subtitle && (
-            <p className={cn('card-text mt-1.5 text-sm', card.invert && 'text-white/80')}>
+            <p className="card-text mt-2 line-clamp-3 text-sm wrap-break-word text-white/85 sm:text-base">
               {card.subtitle}
             </p>
           )}
         </div>
 
-        {card.cta && (
-          <div className=" ">
-            <Button
-              size="md"
-              variant="white"
-              as="a"
-              href=""
-              target="_blank"
-              rel="noreferrer"
-
-              rightIcon={<IconExternalLink stroke={2} />}
-              iconMotion="external"
-              className="mt-2 justify-self-start"
-            >
-              {' '}
-              {card.cta.text}
-            </Button>
-          </div>
+        {card.cta?.text && (
+          <Button
+            size="md"
+            variant="secondary"
+            as="a"
+            href={card.cta.link || '#'}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noreferrer' : undefined}
+            rightIcon={<IconExternalLink stroke={2} aria-hidden="true" />}
+            iconMotion="external"
+            className="mt-1 max-w-full justify-self-start border border-white/15 shadow-sm"
+          >
+            {card.cta.text}
+          </Button>
         )}
       </div>
+      {/* </div> */}
     </article>
   );
 }
 
 function Avatars({ avatars }) {
   return (
-    <div aria-hidden="true" className="flex -space-x-2.5">
-      {avatars.map((avatar) => (
+    <div aria-hidden="true" className="flex shrink-0 -space-x-2.5">
+      {avatars.map((avatar, index) => (
         <span
-          key={avatar.src}
-          className="relative inline-flex size-9 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-medium text-muted-foreground ring-2 ring-background"
+          key={`${avatar.src}-${index}`}
+          className="relative inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-medium text-muted-foreground ring-2 ring-background"
         >
-          {avatar.fallback}
-          <Image src={avatar.src} alt="" fill sizes="36px" className="object-cover" />
+          {avatar.src ? (
+            <Image
+              src={avatar.src}
+              alt=""
+              fill
+              sizes="36px"
+              className="object-cover object-center"
+            />
+          ) : (
+            avatar.fallback
+          )}
         </span>
       ))}
     </div>
   );
 }
 
-export function Hero08({ eyebrow, title, description, socialProof, avatars = [], cards = [] }) {
+function Hero08({ eyebrow, title, description, socialProof, avatars = [], cards = [] }) {
   const hasSocialProof = Boolean(socialProof) || avatars.length > 0;
 
   return (
-    <section aria-labelledby="courses-title" className="section-padding bg-background">
-      <div className="content-container">
-        <header className="section-head grid items-end gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-          <div>
+    <section
+      id="courses"
+      aria-labelledby="courses-title"
+      className="section-padding overflow-x-clip bg-background text-foreground"
+    >
+      <div className="content-container min-w-0">
+        <header className="section-head grid w-full max-w-none min-w-0 items-end gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0">
             {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
             {title && (
-              <h2 id="courses-title" className="section-title">
+              <h2 id="courses-title" className="section-title mt-2 wrap-break-word">
                 {title}
               </h2>
             )}
           </div>
 
-          <div className="flex flex-col items-start gap-6">
-            {description && <p className="section-lead mt-0">{description}</p>}
+          <div className="flex min-w-0 flex-col items-start gap-5">
+            {description && <p className="section-lead wrap-break-word">{description}</p>}
 
             {hasSocialProof && (
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-4">
                 {avatars.length > 0 && <Avatars avatars={avatars} />}
                 {socialProof && (
-                  <p className="text-sm font-medium text-foreground">{socialProof}</p>
+                  <p className="min-w-0 text-sm font-medium wrap-break-word text-foreground">
+                    {socialProof}
+                  </p>
                 )}
               </div>
             )}
@@ -119,9 +175,9 @@ export function Hero08({ eyebrow, title, description, socialProof, avatars = [],
         </header>
 
         {cards.length > 0 && (
-          <ul className="grid gap-5 sm:gap-6 md:grid-cols-2">
-            {cards.map((card) => (
-              <li key={card.title}>
+          <ul className="grid min-w-0 gap-5 sm:gap-6 md:grid-cols-2">
+            {cards.map((card, index) => (
+              <li key={`${card.title}-${index}`} className="min-w-0">
                 <CourseCard card={card} />
               </li>
             ))}
@@ -132,63 +188,35 @@ export function Hero08({ eyebrow, title, description, socialProof, avatars = [],
   );
 }
 
-const AVATAR_CONFIG = [
-  {
-    key: 'jd',
-    src: 'https://cdn.21st.dev/assets/mirror/35/35e88d6df4352adfe86dbd6d4e74293990ddd3badd8b317aa098176c64df65bd.jpg',
-  },
-  {
-    key: 'sl',
-    src: 'https://cdn.21st.dev/assets/mirror/6d/6d76c261198390e80a6448b6dd6bf68179bda789fe2ec98ae29a8127b011334d.jpg',
-  },
-  {
-    key: 'mv',
-    src: 'https://cdn.21st.dev/assets/mirror/3b/3b8932f3a4d8063b129c8e624a531db16ea71cdcde0555425419aef2da5615d7.jpg',
-  },
-];
+export function Section_8() {
+  const t = useTranslations('Section_8');
 
-const CARD_CONFIG = [
-  {
-    key: 'designFundamentals',
-    image:
-      'https://cdn.21st.dev/assets/mirror/83/839c9582581e0c20b8fbd2ad66e9c87c31206f709d28534d411674d10c913757.jpg',
-    invert: true,
-    link: '#',
-  },
-  {
-    key: 'advancedMotion',
-    image:
-      'https://cdn.21st.dev/assets/mirror/18/18129f9729d7e9fd5393c61d23efb785da4320478b3a878a3e6dd084d86a229d.jpg',
-    invert: true,
-    link: '#',
-  },
-];
+  const avatars = AVATAR_KEYS.map((key) => ({
+    src: t.raw(`avatars.${key}.src`) ?? '',
+    fallback: t(`avatars.${key}.fallback`),
+  }));
 
-export async function Section_8() {
-  const t = await getTranslations('Section_8');
+  const cards = CARD_KEYS.map((key) => ({
+    tag: t(`cards.${key}.tag`),
+    title: t(`cards.${key}.title`),
+    subtitle: t(`cards.${key}.subtitle`),
+    image: t.raw(`cards.${key}.image`) ?? '',
+    imageAlt: t(`cards.${key}.imageAlt`),
+    invert: Boolean(t.raw(`cards.${key}.invert`) ?? true),
+    cta: {
+      text: t(`cards.${key}.ctaText`),
+      link: t.raw(`cards.${key}.ctaLink`) ?? '#',
+    },
+  }));
 
-  const values = {
-    eyebrow: t('eyebrow'),
-    title: t('title'),
-    description: t('description'),
-    socialProof: t('socialProof'),
-    avatars: AVATAR_CONFIG.map((avatar) => ({
-      src: avatar.src,
-      fallback: t(`avatars.${avatar.key}`),
-    })),
-    cards: CARD_CONFIG.map((card) => ({
-      tag: t(`cards.${card.key}.tag`),
-      title: t(`cards.${card.key}.title`),
-      subtitle: t(`cards.${card.key}.subtitle`),
-      image: card.image,
-      imageAlt: t(`cards.${card.key}.imageAlt`),
-      invert: card.invert,
-      cta: {
-        text: t(`cards.${card.key}.ctaText`),
-        link: card.link,
-      },
-    })),
-  };
-
-  return <Hero08 {...values} />;
+  return (
+    <Hero08
+      eyebrow={t('eyebrow')}
+      title={t('title')}
+      description={t('description')}
+      socialProof={t('socialProof')}
+      avatars={avatars}
+      cards={cards}
+    />
+  );
 }

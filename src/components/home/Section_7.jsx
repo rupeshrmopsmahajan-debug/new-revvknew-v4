@@ -62,34 +62,6 @@ function Route({ from, to, index, seen }) {
   );
 }
 
-// function Pin({ point, seen, delay, active }) {
-//   return (
-//     <g>
-//       <motion.circle
-//         cx={point.x}
-//         cy={point.y}
-//         r="8"
-//         fill="none"
-//         strokeWidth="1.25"
-//         className="stroke-primary"
-//         initial={{ opacity: 0 }}
-//         animate={{ opacity: active ? 0.6 : 0 }}
-//         transition={{ duration: 0.5 }}
-//       />
-//       <motion.circle
-//         cx={point.x}
-//         cy={point.y}
-//         r="3.5"
-//         className="fill-primary"
-//         style={PIN_BOX}
-//         initial={{ scale: 0, opacity: 0 }}
-//         animate={seen ? { scale: active ? 1.3 : 1, opacity: 1 } : undefined}
-//         transition={{ type: 'spring', stiffness: 260, damping: 18, delay }}
-//       />
-//     </g>
-//   );
-// }
-
 function Pin({ point, seen, delay, active, blink }) {
   return (
     <g>
@@ -146,6 +118,7 @@ function Pin({ point, seen, delay, active, blink }) {
     </g>
   );
 }
+
 function Label({ point, text, active, position }) {
   return (
     <span

@@ -4,79 +4,69 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '../ui/Button';
 
-const NOISE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
-
-const AVATAR_CONFIG = [
-  {
-    key: 'oneAlt',
-    src: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200',
-  },
-  {
-    key: 'twoAlt',
-    src: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200',
-  },
-  {
-    key: 'threeAlt',
-    src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&h=200&auto=format&fit=crop',
-  },
-];
-
 const CTA_HREF = '#contact';
 
-export async function CtaBanner({ title, text, cta, stat, image }) {
+export async function CtaBanner({
+  title,
+  text,
+  cta,
+  stat,
+  image,
+  desktopImage,
+  mobileImage,
+  avatars: avatarsProp,
+}) {
   const t = await getTranslations('CtaBanner');
 
-  const resolvedImage = image ?? t('image');
+  const resolvedDesktopImage = desktopImage ?? image ?? t.raw('desktopImage') ?? t('image');
+  const resolvedMobileImage = mobileImage ?? image ?? t.raw('mobileImage') ?? resolvedDesktopImage;
   const resolvedTitle = title ?? t('title');
   const resolvedText = text ?? t('text');
   const resolvedCta = {
     label: cta?.label ?? t('ctaLabel'),
-    href: cta?.href ?? CTA_HREF,
+    href: cta?.href ?? t.raw('ctaHref') ?? CTA_HREF,
   };
   const resolvedStat = {
     value: stat?.value ?? t('stat.value'),
     label: stat?.label ?? t('stat.label'),
   };
-  const avatars = AVATAR_CONFIG.map((person) => ({
-    src: person.src,
-    alt: t(`avatars.${person.key}`),
-  }));
+
+  const rawAvatars = avatarsProp ?? t.raw('avatars') ?? [];
+  const avatars = Array.isArray(rawAvatars) ? rawAvatars.filter((item) => Boolean(item?.src)) : [];
 
   return (
     <section className="section-padding">
       <div className="content-container">
         <div
           aria-labelledby="cta-banner-title"
-          className="relative isolate min-h-96 overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-md sm:min-h-104"
+          className="relative isolate min-h-136 overflow-hidden rounded-xl text-primary-foreground shadow-md sm:min-h-152 md:min-h-96 lg:min-h-104"
         >
-          {/* 1. Base gradient anchored to --primary */}
-         
-
-          {/* 2. Right/bottom editorial photo with directional mask */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 -z-30 h-56  "
-          >
-            {/* <Image
-              src={resolvedImage}
+          {/* Mobile banner (girl at bottom) */}
+          <div aria-hidden="true" className="absolute inset-0 -z-30 md:hidden">
+            <Image
+              src={resolvedMobileImage}
               alt=""
               fill
-              sizes="(min-width: 768px) 62vw, 100vw"
-              className="object-cover object-right contrast-[1.06] saturate-[1.12]"
-            /> */}
-            <Image
-  src={resolvedImage}
-  alt=""
-  fill
-  priority
-  sizes="100vw"
-  className="object-cover object-center"
-/>
+              priority
+              sizes="(max-width: 767px) calc(100vw - 2rem), 0px"
+              className="object-cover object-bottom contrast-[1.06] saturate-[1.12]"
+            />
           </div>
 
-     
-          {/* Content */}
-          <div className="relative flex min-h-96 flex-col justify-center px-6 pt-8 pb-56 sm:min-h-104 sm:px-8 sm:pt-10 sm:pb-64 md:py-10 md:pr-8 md:pl-10 lg:p-12">
+          {/* Desktop banner */}
+          <div aria-hidden="true" className="absolute inset-0 -z-30 hidden md:block">
+            <Image
+              src={resolvedDesktopImage}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 768px) min(100vw, 1152px), 0px"
+              className="object-cover object-right contrast-[1.06] saturate-[1.12]"
+            />
+          </div>
+
+          {/* Content: pinned toward top on mobile, vertically centered on desktop */}
+          <div className="relative flex min-h-136 flex-col justify-start px-6 pt-8 pb-64 sm:min-h-152 sm:px-8 sm:pt-10 sm:pb-72 md:min-h-96 md:justify-center md:py-10 md:pr-8 md:pl-10 lg:min-h-104 lg:p-12">
             <div className="max-w-xl md:max-w-[54%] lg:max-w-[52%]">
               <h2
                 id="cta-banner-title"
@@ -102,25 +92,30 @@ export async function CtaBanner({ title, text, cta, stat, image }) {
                       />
                     }
                   >
-                    {' '}
                     {resolvedCta.label}
                   </Button>
                 </Link>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex -space-x-2.5" role="img" aria-label={t('avatarsAriaLabel')}>
-                    {avatars.map((person) => (
-                      <Image
-                        key={person.src}
-                        src={person.src}
-                        alt={person.alt}
-                        width={40}
-                        height={40}
-                        sizes="40px"
-                        className="size-10 rounded-full border-2 border-primary object-cover"
-                      />
-                    ))}
-                  </div>
+                  {avatars.length > 0 && (
+                    <div
+                      className="flex -space-x-2.5"
+                      role="img"
+                      aria-label={t('avatarsAriaLabel')}
+                    >
+                      {avatars.map((person) => (
+                        <Image
+                          key={person.src}
+                          src={person.src}
+                          alt={person.alt ?? ''}
+                          width={40}
+                          height={40}
+                          sizes="40px"
+                          className="size-10 rounded-full border-2 border-primary object-cover"
+                        />
+                      ))}
+                    </div>
+                  )}
 
                   <p className="text-sm leading-tight text-primary-foreground/85">
                     <span className="block text-lg font-semibold text-primary-foreground tabular-nums">

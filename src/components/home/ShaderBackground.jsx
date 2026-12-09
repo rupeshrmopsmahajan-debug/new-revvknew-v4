@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 const VERT = `attribute vec2 a_position;
 void main() {
@@ -84,13 +84,8 @@ void main() {
 }
 `;
 
-// Brand pink (#c92d6a) in the middle of the ramp: deep plum -> wine -> brand pink -> soft pink.
-const PALETTE = [
-  [0.078, 0.027, 0.055], // #140e... deep plum
-  [0.431, 0.071, 0.22], // #6e1238 wine
-  [0.788, 0.176, 0.416], // #c92d6a brand pink
-  [0.91, 0.384, 0.608], // #e8629b soft pink
-];
+// Brand pink in the middle of the ramp: deep plum -> wine -> brand pink -> soft pink.
+const DEFAULT_PALETTE = ['#14070e', '#6e1238', '#c92d6a', '#e8629b'];
 
 const LOOK = {
   scale: 1.88,
@@ -105,12 +100,29 @@ const STATIC_TIME = 6; // seconds into the animation used for reduced-motion use
 const FRAME_MS = 1000 / 30; // a slow aurora looks identical at 30 fps and costs half the GPU
 const MAX_DPR = 1.5;
 const MAX_PIXELS = 1_000_000;
+const PALETTE_RATE = 4; // higher = faster colour fade between palettes
+
+function hexToRgb(hex) {
+  const v = parseInt(hex.replace('#', ''), 16);
+  return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+}
+
+const toFloats = (palette) => Float32Array.from(palette.flatMap(hexToRgb));
 
 // Lets React StrictMode remount the same canvas without hitting a lost context.
 const pendingReleases = new WeakMap();
 
-export function ShaderBackground({ className = '' }) {
+export function ShaderBackground({ className = '', palette = DEFAULT_PALETTE }) {
   const canvasRef = useRef(null);
+  const kickRef = useRef(() => {});
+  const goal = useMemo(() => toFloats(palette), [palette]);
+  const goalRef = useRef(goal);
+
+  // A new palette is picked up by the running loop, which fades towards it.
+  useEffect(() => {
+    goalRef.current = goal;
+    kickRef.current();
+  }, [goal]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -161,7 +173,9 @@ export function ShaderBackground({ className = '' }) {
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
     const uScene = gl.getUniformLocation(program, 'u_scene');
-    gl.uniform3fv(gl.getUniformLocation(program, 'u_colors'), new Float32Array(PALETTE.flat()));
+    const uColors = gl.getUniformLocation(program, 'u_colors');
+    const current = new Float32Array(goalRef.current); // colours on screen right now
+    gl.uniform3fv(uColors, current);
     gl.uniform4f(
       gl.getUniformLocation(program, 'u_look'),
       LOOK.scale,
@@ -202,19 +216,35 @@ export function ShaderBackground({ className = '' }) {
         raf = requestAnimationFrame(draw);
         return;
       }
+      const dt = lastDraw ? Math.min((now - lastDraw) / 1000, 0.1) : 1 / 60;
       lastDraw = now;
+
+      // Fade the colours towards the goal palette (instantly for reduced motion).
+      const goalColors = goalRef.current;
+      const k = animated ? 1 - Math.exp(-dt * PALETTE_RATE) : 1;
+      let changed = false;
+      let settling = false;
+      for (let i = 0; i < 12; i++) {
+        const d = goalColors[i] - current[i];
+        if (d === 0) continue;
+        changed = true;
+        current[i] = k >= 1 || Math.abs(d) < 0.002 ? goalColors[i] : current[i] + d * k;
+        if (current[i] !== goalColors[i]) settling = true;
+      }
+      if (changed) gl.uniform3fv(uColors, current);
 
       resize();
       const time = animated ? ((now - start) / 1000) * LOOK.timeScale : STATIC_TIME;
       gl.uniform4f(uScene, canvas.width, canvas.height, time, LOOK.seed);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-      if (animated) raf = requestAnimationFrame(draw);
+      if (animated || settling) raf = requestAnimationFrame(draw);
     };
 
     const request = () => {
       if (!disposed && visible && inView && raf === 0) raf = requestAnimationFrame(draw);
     };
+    kickRef.current = request;
 
     const stop = () => {
       if (raf !== 0) {
@@ -252,6 +282,7 @@ export function ShaderBackground({ className = '' }) {
 
     return () => {
       disposed = true;
+      kickRef.current = () => {};
       stop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

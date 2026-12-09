@@ -14,6 +14,7 @@ import { CompanyLogo } from '../../ui/CompanyLogo';
 import Link from 'next/link';
 import { cacheLife } from 'next/cache';
 import Image from 'next/image';
+import { LanguageSwitcher } from '../../../features/i18n/language-switcher';
 
 async function getCopyrightYear() {
   'use cache';
@@ -126,9 +127,6 @@ const LINK =
 const LINK_TEXT =
   'bg-[linear-gradient(var(--primary),var(--primary))] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-300 group-hover/link:bg-[length:100%_1px] group-focus-visible/link:bg-[length:100%_1px] motion-reduce:transition-none';
 
-const CHIP =
-  'inline-flex items-center justify-center rounded-md  bg-card text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 outline-none hover:border-foreground/20 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none motion-reduce:transition-none';
-
 const externalProps = (href) =>
   href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
@@ -159,7 +157,7 @@ function SocialIcons({ t }) {
                 aria-label={label}
                 title={label}
                 {...externalProps(href)}
-                className='relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card transition-colors duration-200 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50'
+                className="relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card transition-colors duration-200 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <Icon stroke={2} className="size-4" />
               </Link>
@@ -181,7 +179,7 @@ function AskAI({ t }) {
             <Link
               href={href}
               {...externalProps(href)}
-              className={`  inline-flex items-center justify-center rounded-md  bg-card text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 outline-none hover:border-foreground/20 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none motion-reduce:transition-none h-8 gap-2 px-3.5 text-xs font-medium`}
+              className={`inline-flex h-8 items-center justify-center gap-2 rounded-md bg-card px-3.5 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-[color,background-color,border-color,transform] duration-200 outline-none hover:border-foreground/20 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transform-none motion-reduce:transition-none`}
             >
               <Image
                 src={icon}
@@ -330,9 +328,10 @@ export async function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-dashed py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{t('copyright', { year })}</p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <FooterLink label={t('cookiePolicy')} href="#cookie-policy" />
             <FooterLink label={t('privacyPolicy')} href="#privacy-policy" />
+            <LanguageSwitcher />
           </div>
         </div>
       </div>

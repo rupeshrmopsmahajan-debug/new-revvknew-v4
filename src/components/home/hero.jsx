@@ -1,4 +1,5 @@
 'use client';
+
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,12 +7,41 @@ import { useTranslations } from 'next-intl';
 import { Button } from '../ui/Button';
 import { IconArrowRight, IconCirclePlay, IconCircleStop } from '@tabler/icons-react';
 
-const VIDEO_SRC = '/home/hero.mp4';
-const POSTER = '/home/hero-banner.webp';
-
 const STAT_KEYS = ['bookedMeetings', 'replyRate', 'firstMeeting'];
 
 const headlineBase = 'max-w-[26ch] leading-[1.02] font-medium tracking-tight text-balance';
+
+function FallbackPlayIcon({ className = 'size-10' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FallbackStopIcon({ className = 'size-10' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.25}
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 function useMediaQuery(query) {
   const subscribe = useCallback(
@@ -44,6 +74,10 @@ function useVideoToggle(autoPlay) {
   const [ready, setReady] = useState(false);
   const userPaused = useRef(!autoPlay);
 
+  useEffect(() => {
+    userPaused.current = !autoPlay;
+  }, [autoPlay]);
+
   const attachVideo = useCallback((node) => {
     setEl(node);
     if (!node) {
@@ -65,27 +99,56 @@ function useVideoToggle(autoPlay) {
 
   useEffect(() => {
     if (!el) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (el.readyState >= 3 && !el.paused) setReady(true);
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!userPaused.current) el.play().catch(() => {});
-      } else {
-        el.pause();
-      }
-    });
+    const isActuallyPlaying = !el.paused && !el.ended && el.readyState >= 3;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPlaying(isActuallyPlaying);
+    setReady(isActuallyPlaying);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!userPaused.current && el.paused) {
+            el.play().catch(() => {});
+          }
+        } else if (!el.paused) {
+          el.pause();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
     observer.observe(el);
     return () => observer.disconnect();
   }, [el]);
 
   const events = useMemo(
     () => ({
-      onPlay: () => setPlaying(true),
-      onPause: () => setPlaying(false),
-      onPlaying: () => setReady(true),
+      onLoadedData: () => {
+        if (el && !el.paused && el.readyState >= 3) {
+          setReady(true);
+        }
+      },
+      onCanPlay: () => {
+        if (el && !el.paused && el.readyState >= 3) {
+          setReady(true);
+        }
+      },
+      onPlay: () => {
+        setPlaying(true);
+      },
+      onPlaying: () => {
+        setPlaying(true);
+        setReady(true);
+      },
+      onPause: () => {
+        setPlaying(false);
+      },
+      onEnded: () => {
+        setPlaying(false);
+      },
     }),
-    [],
+    [el],
   );
 
   return { attachVideo, playing, ready, toggle, events };
@@ -122,20 +185,20 @@ function useScrollProgressFallback(sectionRef, enabled) {
 
 function PlayToggle({ playing, onToggle, className = '' }) {
   const t = useTranslations('Hero');
+  const PlayIcon = IconCirclePlay ?? FallbackPlayIcon;
+  const StopIcon = IconCircleStop ?? FallbackStopIcon;
 
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-label={playing ? t('pauseVideoLabel') : t('playVideoLabel')}
-      className={`absolute z-30 inline-flex size-14 cursor-pointer items-center justify-center rounded-full text-white/40 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${className}`}
+      className={`absolute z-30 inline-flex size-14 cursor-pointer items-center justify-center rounded-full text-white/70 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${className}`}
     >
       {playing ? (
-        <>
-          <IconCircleStop stroke={1} size={10} className="size-10" />
-        </>
+        <StopIcon stroke={1.25} className="size-10" />
       ) : (
-        <IconCirclePlay stroke={1} className="size-10" />
+        <PlayIcon stroke={1.25} className="size-10" />
       )}
     </button>
   );
@@ -165,33 +228,44 @@ function Stats({ className = '' }) {
 function HeroMedia({
   enabled,
   autoPlay,
+  videoSrc,
+  posterSrc,
   attachVideo,
   events,
+  playing,
   ready,
   wrapperClass = '',
   videoClass = '',
 }) {
+  const showVideo = Boolean(enabled && videoSrc && playing && ready);
+
   return (
     <div className={`absolute inset-0 ${wrapperClass}`}>
       <Image
-        src={POSTER}
+        src={posterSrc}
         alt=""
         fill
         priority
         sizes="(max-width: 1280px) 100vw, 1280px"
-        className="object-cover"
+        className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+          showVideo ? 'opacity-0' : 'opacity-100'
+        }`}
         aria-hidden="true"
       />
-      {enabled && (
+      {enabled && videoSrc && (
         <video
           ref={attachVideo}
+          onLoadedData={events.onLoadedData}
+          onCanPlay={events.onCanPlay}
           onPlay={events.onPlay}
           onPause={events.onPause}
           onPlaying={events.onPlaying}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-            ready ? 'opacity-100' : 'opacity-0'
+          onEnded={events.onEnded}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${
+            showVideo ? 'opacity-100' : 'opacity-0'
           } ${videoClass}`}
-          src={VIDEO_SRC}
+          src={videoSrc}
+          poster={posterSrc}
           autoPlay={autoPlay}
           loop
           muted
@@ -205,6 +279,8 @@ function HeroMedia({
 
 function HeroCopy({ onVideo = false }) {
   const t = useTranslations('Hero');
+  const primaryHref = t.raw('primaryCtaHref') ?? '#contact';
+  const secondaryHref = t.raw('secondaryCtaHref') ?? '#work';
 
   return (
     <div className="grid max-w-[50ch] gap-5">
@@ -216,12 +292,12 @@ function HeroCopy({ onVideo = false }) {
         {t('copy')}
       </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link href="">
+        <Link href={primaryHref}>
           <Button size="xl" pill rightIcon={<IconArrowRight stroke={2} />} iconMotion="arrow">
             {t('primaryCta')}
           </Button>
         </Link>
-        <Link href="">
+        <Link href={secondaryHref}>
           <Button
             variant="link"
             className={
@@ -238,7 +314,7 @@ function HeroCopy({ onVideo = false }) {
   );
 }
 
-function StaticHero({ reduced, enabled }) {
+function StaticHero({ reduced, enabled, videoSrc, posterSrc }) {
   const t = useTranslations('Hero');
   const { attachVideo, playing, ready, toggle, events } = useVideoToggle(!reduced);
 
@@ -253,8 +329,11 @@ function StaticHero({ reduced, enabled }) {
         <HeroMedia
           enabled={enabled}
           autoPlay={!reduced}
+          videoSrc={videoSrc}
+          posterSrc={posterSrc}
           attachVideo={attachVideo}
           events={events}
+          playing={playing}
           ready={ready}
         />
         {enabled && (
@@ -275,7 +354,7 @@ function StaticHero({ reduced, enabled }) {
   );
 }
 
-function PinnedHero({ enabled }) {
+function PinnedHero({ enabled, videoSrc, posterSrc }) {
   const t = useTranslations('Hero');
   const sectionRef = useRef(null);
   const { attachVideo, playing, ready, toggle, events } = useVideoToggle(true);
@@ -304,8 +383,11 @@ function PinnedHero({ enabled }) {
           <HeroMedia
             enabled={enabled}
             autoPlay
+            videoSrc={videoSrc}
+            posterSrc={posterSrc}
             attachVideo={attachVideo}
             events={events}
+            playing={playing}
             ready={ready}
             wrapperClass="hero-video pointer-events-none transform-gpu will-change-transform"
           />
@@ -328,17 +410,21 @@ function PinnedHero({ enabled }) {
 }
 
 export function Hero() {
+  const t = useTranslations('Hero');
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const isWide = useMediaQuery('(min-width: 640px)');
   const hydrated = useHydrated();
+
+  const videoSrc = t.raw('videoSrc') ?? '/home/hero.mp4';
+  const posterSrc = t.raw('posterSrc') ?? '/home/hero-banner.webp';
 
   const pinnedOn = hydrated && isWide && !reduced;
   const staticOn = hydrated && (!isWide || reduced);
 
   return (
     <>
-      <StaticHero reduced={reduced} enabled={staticOn} />
-      <PinnedHero enabled={pinnedOn} />
+      <StaticHero reduced={reduced} enabled={staticOn} videoSrc={videoSrc} posterSrc={posterSrc} />
+      <PinnedHero enabled={pinnedOn} videoSrc={videoSrc} posterSrc={posterSrc} />
     </>
   );
 }

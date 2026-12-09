@@ -66,7 +66,7 @@ import { useSyncExternalStore } from 'react';
 const modes = [
   { value: 'light', label: 'Light', icon: IconSun },
   { value: 'dark', label: 'Dark', icon: IconMoon },
-]  
+];
 
 const subscribe = () => () => {};
 const useMounted = () =>

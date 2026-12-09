@@ -106,7 +106,7 @@ export function LanguageSwitcher() {
               onClick={() => select(l)}
               className={`flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1 text-sm transition-colors outline-none focus-visible:bg-accent ${
                 active
-                  ? 'bg-accent font-medium text-accent-foreground'
+                  ? 'bg-accent font-medium text-foreground'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               }`}
             >

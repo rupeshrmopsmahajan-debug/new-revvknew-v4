@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import Image from 'next/image';
-import Link from 'next/link';
-import { IconArrowNarrowRight, IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import { useTranslations } from 'next-intl';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import createGlobe from 'cobe';
 import { cn } from '@/lib/cn';
 
@@ -27,10 +27,10 @@ const DEFAULT_LABELS = {
   previous: 'Previous review',
   next: 'Next review',
   pin: 'Show the review from',
+  reviews: (n) => (n === 1 ? 'review' : 'reviews'),
+  average: 'average',
+  countries: (n) => (n === 1 ? 'country' : 'countries'),
 };
-
-const BTN_PRIMARY =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium whitespace-nowrap text-primary-foreground shadow-sm transition-colors duration-200 outline-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -249,14 +249,10 @@ const QuoteCard = React.memo(function QuoteCard({ item, index, roomy, mode, ref 
         mode === 'leaving' && 'pointer-events-none',
       )}
     >
-      <div className={cn('relative flex items-center gap-3', roomy ? 'h-7 pr-32' : 'h-6 pr-28')}>
-        <QuoteMark className={cn('shrink-0 text-primary/30', roomy ? 'size-7' : 'size-6')} />
+      <div className={cn('relative flex items-center gap-3', roomy ? 'h-8 pr-32' : 'h-8 pr-30')}>
+        <QuoteMark className={cn('shrink-0 text-foreground/15', roomy ? 'size-7' : 'size-6')} />
         {rating !== null && (
-          <span
-            role="img"
-            aria-label={`Rated ${rating} out of 5`}
-            className="flex items-center gap-0.5"
-          >
+          <span role="img" aria-label={`${rating} / 5`} className="flex items-center gap-0.5">
             {[0, 1, 2, 3, 4].map((k) => (
               <StarIcon
                 key={k}
@@ -268,7 +264,7 @@ const QuoteCard = React.memo(function QuoteCard({ item, index, roomy, mode, ref 
       </div>
       <blockquote
         className={cn(
-          'relative line-clamp-4 text-pretty text-foreground',
+          'relative line-clamp-5 text-pretty text-foreground',
           roomy ? 'mt-3 text-[17px] leading-7' : 'mt-2 text-[15px] leading-5.5',
         )}
       >
@@ -279,7 +275,7 @@ const QuoteCard = React.memo(function QuoteCard({ item, index, roomy, mode, ref 
       >
         <span
           className={cn(
-            'relative block shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/40 ring-offset-2 ring-offset-card',
+            'relative block shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-border ring-offset-2 ring-offset-card',
             roomy ? 'size-11' : 'size-9',
           )}
         >
@@ -362,7 +358,6 @@ export function TestimonialGlobe({
   eyebrow,
   heading,
   caption,
-  action,
   autoRotate = true,
   rotationSpeed = 0.12,
   autoplay = false,
@@ -426,12 +421,12 @@ export function TestimonialGlobe({
         ? Math.min(size, 300)
         : wide
           ? Math.min(size, width * 0.48)
-          : Math.min(size, 300, width * 0.72),
+          : Math.min(size, 340, width * 0.9),
     ),
   );
   const pinSize = diameter >= 380 ? 44 : diameter >= 300 ? 38 : 34;
   const columnGap = width >= 1024 ? 72 : 36;
-  const roomy = wide && Math.min(width - diameter - columnGap, CARD_MAX) >= 420;
+  const roomy = wide ? Math.min(width - diameter - columnGap, CARD_MAX) >= 420 : width >= 460;
   const ready = glState !== 'pending';
   const running =
     autoplay &&
@@ -767,8 +762,8 @@ export function TestimonialGlobe({
         mapSamples: 16000,
         mapBrightness: 6,
         baseColor: [0.3, 0.3, 0.3],
-        markerColor: [0.79, 0.18, 0.42],
-        glowColor: [0.5, 0.2, 0.3],
+        markerColor: [0.5, 0.5, 0.5],
+        glowColor: [0.35, 0.35, 0.35],
         markers: [],
         markerElevation: 0,
       });
@@ -870,8 +865,8 @@ export function TestimonialGlobe({
     };
   }, [hasSize, dpr, glVersion, place]);
 
-  // Colors follow the theme tokens: neutral land, a brand-pink glow and pink markers.
-  // Dark or light is read from the background itself, whatever mechanism the site uses to switch.
+  // Neutral globe: land and halo are derived from the theme's background and foreground only,
+  // so there is no pink tint. Dark or light is read from the background itself.
   React.useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -885,14 +880,13 @@ export function TestimonialGlobe({
     const foreground =
       resolveColor(root, themeToken('foreground')) ??
       (onDark ? [0.98, 0.98, 0.98] : [0.04, 0.04, 0.04]);
-    const primary = resolveColor(root, themeToken('primary')) ?? [0.79, 0.18, 0.42];
     globe.update({
       dark: onDark ? 1 : 0,
       diffuse: onDark ? 1.2 : 0.4,
       mapBrightness: onDark ? 6 : 1.2,
       baseColor: mix(base, foreground, onDark ? 0.3 : 0.05),
-      glowColor: mix(base, primary, onDark ? 0.5 : 0.3),
-      markerColor: primary,
+      glowColor: mix(base, foreground, onDark ? 0.18 : 0.1),
+      markerColor: foreground,
       markers: [],
     });
     kickRef.current();
@@ -1069,7 +1063,6 @@ export function TestimonialGlobe({
   const countries = new Set(items.map((item) => item.country ?? item.city)).size;
   const shownItem = cards.shown === null ? undefined : items[cards.shown];
   const leavingItem = cards.leaving === null ? undefined : items[cards.leaving];
-  const glowX = width > 0 ? (diameter / 2 / width) * 100 : 50;
 
   return (
     <section
@@ -1093,21 +1086,11 @@ export function TestimonialGlobe({
         if (!next || !event.currentTarget.contains(next)) setKeyboard(false);
       }}
     >
-      {/* Soft brand-pink glow behind the globe */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background: wide
-            ? `radial-gradient(42% 60% at ${glowX.toFixed(1)}% 50%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%)`
-            : 'radial-gradient(70% 38% at 50% 48%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%)',
-        }}
-      />
       <div
         ref={stageRef}
         className={cn(
           'relative w-full',
-          wide ? 'grid items-center gap-y-6' : 'flex flex-col items-center gap-6',
+          wide ? 'grid items-center gap-y-6' : 'flex flex-col items-stretch gap-8',
         )}
         style={
           wide
@@ -1119,37 +1102,31 @@ export function TestimonialGlobe({
             : undefined
         }
       >
+        {/* Same header rhythm as the FAQ: eyebrow, title, lead, left aligned on every screen */}
         <header
           className={cn(
-            'flex min-w-0 flex-col',
-            wide
-              ? 'col-start-2 row-start-1 items-start self-end text-left'
-              : 'w-full items-center text-center',
+            'flex min-w-0 flex-col items-start space-y-3 text-left',
+            wide ? 'col-start-2 row-start-1 self-end' : 'w-full max-w-2xl',
           )}
         >
           {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
           {heading && (
-            <h2 id={headingId} className="section-title text-[clamp(1.875rem,3.4vw,3rem)]">
+            <h2 id={headingId} className="section-title">
               {heading}
             </h2>
           )}
           {caption && <p className="section-lead text-pretty">{caption}</p>}
-          <div
-            className={cn(
-              'mt-6 flex flex-wrap items-center gap-x-5 gap-y-3',
-              wide ? 'justify-start' : 'justify-center',
-            )}
-          >
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <div className="flex items-baseline gap-1">
-                <dt className="order-2">{count === 1 ? 'review' : 'reviews'}</dt>
+                <dt className="order-2">{text.reviews(count)}</dt>
                 <dd className="order-1 font-semibold text-foreground tabular-nums">{count}</dd>
               </div>
               {avg !== null && (
                 <>
                   <span aria-hidden="true" className="h-3 w-px bg-border" />
                   <div className="flex items-baseline gap-1">
-                    <dt className="order-2">average</dt>
+                    <dt className="order-2">{text.average}</dt>
                     <dd className="order-1 inline-flex items-center gap-1 font-semibold text-foreground tabular-nums">
                       <StarIcon className="size-3.5 self-center text-primary" />
                       {avg}
@@ -1159,11 +1136,10 @@ export function TestimonialGlobe({
               )}
               <span aria-hidden="true" className="h-3 w-px bg-border" />
               <div className="flex items-baseline gap-1">
-                <dt className="order-2">{countries === 1 ? 'country' : 'countries'}</dt>
+                <dt className="order-2">{text.countries(countries)}</dt>
                 <dd className="order-1 font-semibold text-foreground tabular-nums">{countries}</dd>
               </div>
             </dl>
-            {/* {action} */}
           </div>
         </header>
 
@@ -1172,7 +1148,7 @@ export function TestimonialGlobe({
           data-globe-box
           className={cn(
             'relative shrink-0 touch-pan-y select-none',
-            wide && 'col-start-1 row-span-2 row-start-1 self-center',
+            wide ? 'col-start-1 row-span-2 row-start-1 self-center' : 'mx-auto',
           )}
           style={{ width: diameter, height: diameter }}
           onPointerDown={(event) => {
@@ -1234,15 +1210,11 @@ export function TestimonialGlobe({
             <div
               aria-hidden="true"
               data-globe-fallback
-              className="pointer-events-none absolute inset-[10%] overflow-hidden rounded-full border border-border"
-              style={{
-                background:
-                  'radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--primary) 18%, transparent), color-mix(in oklab, var(--primary) 4%, transparent) 72%)',
-              }}
+              className="pointer-events-none absolute inset-[10%] overflow-hidden rounded-full border border-border bg-muted/60"
             >
               <svg
                 viewBox="0 0 100 100"
-                className="size-full text-primary/25"
+                className="size-full text-foreground/15"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="0.6"
@@ -1293,7 +1265,7 @@ export function TestimonialGlobe({
         <div
           className={cn(
             'relative w-full min-w-0',
-            wide ? 'col-start-2 row-start-2 self-start' : 'max-w-md',
+            wide ? 'col-start-2 row-start-2 self-start' : 'max-w-xl',
           )}
           onPointerEnter={(event) => {
             if (event.pointerType !== 'touch') setCardHover(true);
@@ -1365,7 +1337,7 @@ export function TestimonialGlobe({
               <button
                 type="button"
                 aria-label={text.previous}
-                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+                className="grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
                 onClick={() => step(-1)}
               >
                 <IconChevronLeft aria-hidden="true" className="size-4" stroke={1.75} />
@@ -1376,7 +1348,7 @@ export function TestimonialGlobe({
               <button
                 type="button"
                 aria-label={text.next}
-                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+                className="grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
                 onClick={() => step(1)}
               >
                 <IconChevronRight aria-hidden="true" className="size-4" stroke={1.75} />
@@ -1402,7 +1374,7 @@ export function TestimonialGlobe({
                 x2="1"
                 y2="0"
                 stroke="currentColor"
-                strokeOpacity="0.5"
+                strokeOpacity="0.8"
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />
@@ -1421,16 +1393,11 @@ export function TestimonialGlobe({
   );
 }
 
-// Placeholder reviews: replace with real, approved testimonials before launch.
-const REVIEWS = [
+// Non-translatable data per review. The text for each `id` lives in
+// Section_10.reviews.items.<id> in your messages file.
+const REVIEW_META = [
   {
     id: 'london',
-    quote:
-      'We replaced three spreadsheets with one shared board. Everyone finally works from the same numbers.',
-    name: 'Tom Whitfield',
-    role: 'Head of Operations',
-    company: 'Halden Freight',
-    city: 'London',
     country: 'GB',
     lat: 51.51,
     lng: -0.13,
@@ -1439,13 +1406,7 @@ const REVIEWS = [
     rating: 5,
   },
   {
-    id: 'sao-paulo',
-    quote:
-      'Our support team switched over in a single afternoon. Customers noticed the faster replies before we announced anything.',
-    name: 'Renata Alves',
-    role: 'Customer Care Lead',
-    company: 'Serra Saúde',
-    city: 'São Paulo',
+    id: 'saoPaulo',
     country: 'BR',
     lat: -23.55,
     lng: -46.63,
@@ -1455,12 +1416,6 @@ const REVIEWS = [
   },
   {
     id: 'toronto',
-    quote:
-      'Setup took less time than our weekly stand-up. It quietly became the tool everyone opens first.',
-    name: 'Claire Donovan',
-    role: 'Engineering Manager',
-    company: 'Northpine',
-    city: 'Toronto',
     country: 'CA',
     lat: 43.65,
     lng: -79.38,
@@ -1469,13 +1424,7 @@ const REVIEWS = [
     rating: 4,
   },
   {
-    id: 'san-francisco',
-    quote:
-      'The API was the easiest integration we shipped this year. Two engineers had it live within a week.',
-    name: 'Daniel Ferreira',
-    role: 'CTO',
-    company: 'Fogline Labs',
-    city: 'San Francisco',
+    id: 'sanFrancisco',
     country: 'US',
     lat: 37.78,
     lng: -122.42,
@@ -1485,12 +1434,6 @@ const REVIEWS = [
   },
   {
     id: 'sydney',
-    quote:
-      'I run a small studio, so I need tools that stay out of the way. This one does, and our clients like the reports.',
-    name: 'Ethan Cruz',
-    role: 'Founder',
-    company: 'Saltwater Studio',
-    city: 'Sydney',
     country: 'AU',
     lat: -33.87,
     lng: 151.21,
@@ -1500,12 +1443,6 @@ const REVIEWS = [
   },
   {
     id: 'seoul',
-    quote:
-      'Designers and engineers now review the same thing in one place. Handoffs that took days happen in one thread.',
-    name: 'Jiho Shin',
-    role: 'Design Lead',
-    company: 'Maru Commerce',
-    city: 'Seoul',
     country: 'KR',
     lat: 37.57,
     lng: 126.98,
@@ -1515,12 +1452,6 @@ const REVIEWS = [
   },
   {
     id: 'singapore',
-    quote:
-      'Onboarding a new client used to mean a week of calls. Now most of them are set up before our first meeting.',
-    name: 'Sophie Laurent',
-    role: 'Client Success Director',
-    company: 'Tidewell',
-    city: 'Singapore',
     country: 'SG',
     lat: 1.28,
     lng: 103.83,
@@ -1530,12 +1461,6 @@ const REVIEWS = [
   },
   {
     id: 'mumbai',
-    quote:
-      'The reports are clear enough to share with leadership as they are. That alone saves my team hours every month.',
-    name: 'Ananya Iyer',
-    role: 'Head of Data',
-    company: 'Monsoon Analytics',
-    city: 'Mumbai',
     country: 'IN',
     lat: 19.08,
     lng: 72.88,
@@ -1545,12 +1470,6 @@ const REVIEWS = [
   },
   {
     id: 'nairobi',
-    quote:
-      'Our field teams log every visit from their phones now. The numbers reach head office the same day.',
-    name: 'Wanjiru Kamau',
-    role: 'Operations Director',
-    company: 'Kilele Pay',
-    city: 'Nairobi',
     country: 'KE',
     lat: -1.29,
     lng: 36.82,
@@ -1559,13 +1478,7 @@ const REVIEWS = [
     rating: 5,
   },
   {
-    id: 'cape-town',
-    quote:
-      'We run stores in four cities and the dashboard keeps them in step. Support answers quickly, day or night.',
-    name: 'Ruan Botha',
-    role: 'COO',
-    company: 'Tablecloth Retail',
-    city: 'Cape Town',
+    id: 'capeTown',
     country: 'ZA',
     lat: -33.93,
     lng: 18.42,
@@ -1576,21 +1489,40 @@ const REVIEWS = [
 ];
 
 export function Section_12({ autoplay = true }) {
+  const t = useTranslations('Section_10.reviews');
+
+  const items = React.useMemo(
+    () =>
+      REVIEW_META.map((meta) => ({
+        ...meta,
+        quote: t(`items.${meta.id}.quote`),
+        name: t(`items.${meta.id}.name`),
+        role: t(`items.${meta.id}.role`),
+        company: t(`items.${meta.id}.company`),
+        city: t(`items.${meta.id}.city`),
+      })),
+    [t],
+  );
+
+  const labels = {
+    previous: t('labels.previous'),
+    next: t('labels.next'),
+    pin: t('labels.pin'),
+    reviews: (n) => t('stats.reviews', { count: n }),
+    average: t('stats.average'),
+    countries: (n) => t('stats.countries', { count: n }),
+  };
+
   return (
     <div className="content-container section-padding">
       <TestimonialGlobe
         id="reviews"
-        items={REVIEWS}
-        eyebrow="Trusted on every continent"
-        heading="What customers say, from where they say it."
+        items={items}
+        eyebrow={t('eyebrow')}
+        heading={t('heading')}
+        labels={labels}
         autoplay={autoplay}
         interval={3000}
-        action={
-          <Link href="#contact" className={BTN_PRIMARY}>
-            Read all reviews
-            <IconArrowNarrowRight aria-hidden="true" className="size-4" stroke={1.75} />
-          </Link>
-        }
       />
     </div>
   );
