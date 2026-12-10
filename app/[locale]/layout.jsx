@@ -12,6 +12,7 @@ import { LenisScroll } from '@/components/ui/LenisScroll';
 import { Header } from '@/components/layout/header/Header';
 import { Footer } from '@/components/layout/footer/Footer';
 import { Intercom } from '../../src/features/intercom/Intercom';
+import { CookieConsent } from '../../src/features/cookie/CookieConsent';
 
 // import { ChristmasSnow } from '@/components/home/ChristmasSnow';
 
@@ -70,8 +71,8 @@ export default async function RootLayout({ children }) {
               {children}
             </main>
             <Footer />
-
-            <Intercom calendlyUrl="https://calendly.com/your-team/intro" />
+            <CookieConsent from="bottom" delay={2000} privacyHref="/privacy" />
+            {/* <Intercom calendlyUrl="https://calendly.com/your-team/intro" /> */}
           </Providers>
         </NextIntlClientProvider>
       </body>
